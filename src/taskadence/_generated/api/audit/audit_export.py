@@ -24,6 +24,7 @@ def _get_kwargs(
     project_id: None | str | Unset = UNSET,
     action: None | str | Unset = UNSET,
     actor: None | str | Unset = UNSET,
+    category: None | str | Unset = UNSET,
     from_: datetime.datetime | None | Unset = UNSET,
     to: datetime.datetime | None | Unset = UNSET,
     limit: int | Unset = 50,
@@ -71,6 +72,13 @@ def _get_kwargs(
     else:
         json_actor = actor
     params["actor"] = json_actor
+
+    json_category: None | str | Unset
+    if isinstance(category, Unset):
+        json_category = UNSET
+    else:
+        json_category = category
+    params["category"] = json_category
 
     json_from_: None | str | Unset
     if isinstance(from_, Unset):
@@ -182,6 +190,7 @@ def sync_detailed(
     project_id: None | str | Unset = UNSET,
     action: None | str | Unset = UNSET,
     actor: None | str | Unset = UNSET,
+    category: None | str | Unset = UNSET,
     from_: datetime.datetime | None | Unset = UNSET,
     to: datetime.datetime | None | Unset = UNSET,
     limit: int | Unset = 50,
@@ -202,6 +211,8 @@ def sync_detailed(
         action (None | str | Unset): Prefix match: `project.` for the family,
             `member.role_changed` for one action
         actor (None | str | Unset): Username or user id
+        category (None | str | Unset): M5: a plain-word category, its exact actions: roles |
+            access | exports | security | tokens | removals | invoices
         from_ (datetime.datetime | None | Unset): ISO 8601; inclusive
         to (datetime.datetime | None | Unset): ISO 8601; inclusive
         limit (int | Unset):  Default: 50.
@@ -222,6 +233,7 @@ def sync_detailed(
         project_id=project_id,
         action=action,
         actor=actor,
+        category=category,
         from_=from_,
         to=to,
         limit=limit,
@@ -244,6 +256,7 @@ def sync(
     project_id: None | str | Unset = UNSET,
     action: None | str | Unset = UNSET,
     actor: None | str | Unset = UNSET,
+    category: None | str | Unset = UNSET,
     from_: datetime.datetime | None | Unset = UNSET,
     to: datetime.datetime | None | Unset = UNSET,
     limit: int | Unset = 50,
@@ -264,6 +277,8 @@ def sync(
         action (None | str | Unset): Prefix match: `project.` for the family,
             `member.role_changed` for one action
         actor (None | str | Unset): Username or user id
+        category (None | str | Unset): M5: a plain-word category, its exact actions: roles |
+            access | exports | security | tokens | removals | invoices
         from_ (datetime.datetime | None | Unset): ISO 8601; inclusive
         to (datetime.datetime | None | Unset): ISO 8601; inclusive
         limit (int | Unset):  Default: 50.
@@ -285,6 +300,7 @@ def sync(
         project_id=project_id,
         action=action,
         actor=actor,
+        category=category,
         from_=from_,
         to=to,
         limit=limit,
@@ -301,6 +317,7 @@ async def asyncio_detailed(
     project_id: None | str | Unset = UNSET,
     action: None | str | Unset = UNSET,
     actor: None | str | Unset = UNSET,
+    category: None | str | Unset = UNSET,
     from_: datetime.datetime | None | Unset = UNSET,
     to: datetime.datetime | None | Unset = UNSET,
     limit: int | Unset = 50,
@@ -321,6 +338,8 @@ async def asyncio_detailed(
         action (None | str | Unset): Prefix match: `project.` for the family,
             `member.role_changed` for one action
         actor (None | str | Unset): Username or user id
+        category (None | str | Unset): M5: a plain-word category, its exact actions: roles |
+            access | exports | security | tokens | removals | invoices
         from_ (datetime.datetime | None | Unset): ISO 8601; inclusive
         to (datetime.datetime | None | Unset): ISO 8601; inclusive
         limit (int | Unset):  Default: 50.
@@ -341,6 +360,7 @@ async def asyncio_detailed(
         project_id=project_id,
         action=action,
         actor=actor,
+        category=category,
         from_=from_,
         to=to,
         limit=limit,
@@ -361,6 +381,7 @@ async def asyncio(
     project_id: None | str | Unset = UNSET,
     action: None | str | Unset = UNSET,
     actor: None | str | Unset = UNSET,
+    category: None | str | Unset = UNSET,
     from_: datetime.datetime | None | Unset = UNSET,
     to: datetime.datetime | None | Unset = UNSET,
     limit: int | Unset = 50,
@@ -381,6 +402,8 @@ async def asyncio(
         action (None | str | Unset): Prefix match: `project.` for the family,
             `member.role_changed` for one action
         actor (None | str | Unset): Username or user id
+        category (None | str | Unset): M5: a plain-word category, its exact actions: roles |
+            access | exports | security | tokens | removals | invoices
         from_ (datetime.datetime | None | Unset): ISO 8601; inclusive
         to (datetime.datetime | None | Unset): ISO 8601; inclusive
         limit (int | Unset):  Default: 50.
@@ -403,6 +426,7 @@ async def asyncio(
             project_id=project_id,
             action=action,
             actor=actor,
+            category=category,
             from_=from_,
             to=to,
             limit=limit,

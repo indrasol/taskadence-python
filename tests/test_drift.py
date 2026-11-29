@@ -109,7 +109,7 @@ def test_generated_files_say_do_not_edit() -> None:
 
 
 def test_the_sdk_knows_its_api_version_and_default_server() -> None:
-    assert taskadence.API_VERSION == SPEC["info"]["version"] == "2026-11-06"
+    assert taskadence.API_VERSION == SPEC["info"]["version"] == "2026-11-29"
     assert SPEC["servers"][0]["url"] == taskadence.DEFAULT_BASE_URL
 
 

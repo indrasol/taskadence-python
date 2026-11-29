@@ -402,6 +402,229 @@ class ProjectsResource:
         """
         return cast("models.ProjectsReordered", self._client._call(_OPS["projects.reorder"], body=body))
 
+    @overload
+    def progress_breakdown(
+        self,
+        project_id: str,
+        *,
+        group_by: str | None = None,
+        scope_priority: Sequence[str] | None = None,
+        scope_tag: Sequence[str] | None = None,
+        left_out_status: Sequence[str] | None = None,
+        left_out_tag: Sequence[str] | None = None,
+        if_none_match: None = None,
+    ) -> models.ProgressBreakdownOut: ...
+    @overload
+    def progress_breakdown(
+        self,
+        project_id: str,
+        *,
+        group_by: str | None = None,
+        scope_priority: Sequence[str] | None = None,
+        scope_tag: Sequence[str] | None = None,
+        left_out_status: Sequence[str] | None = None,
+        left_out_tag: Sequence[str] | None = None,
+        if_none_match: str,
+    ) -> models.ProgressBreakdownOut | NotModifiedType: ...
+    def progress_breakdown(
+        self,
+        project_id: str,
+        *,
+        group_by: str | None = None,
+        scope_priority: Sequence[str] | None = None,
+        scope_tag: Sequence[str] | None = None,
+        left_out_status: Sequence[str] | None = None,
+        left_out_tag: Sequence[str] | None = None,
+        if_none_match: str | None = None,
+    ) -> models.ProgressBreakdownOut | NotModifiedType:
+        """A project's progress, overall and per group (subtasks counted).
+
+        `GET /v1/projects/{project_id}/progress-breakdown` · scope `projects:read` · `if_none_match=<etag>` → `NotModified` when unchanged
+        """
+        return cast(
+            "models.ProgressBreakdownOut | NotModifiedType",
+            self._client._call(
+                _OPS["projects.progress_breakdown"],
+                path=(project_id,),
+                query={
+                    "group_by": group_by,
+                    "scope_priority": scope_priority,
+                    "scope_tag": scope_tag,
+                    "left_out_status": left_out_status,
+                    "left_out_tag": left_out_tag,
+                },
+                if_none_match=if_none_match,
+            ),
+        )
+
+    @overload
+    def export_progress_groups(
+        self,
+        project_id: str,
+        *,
+        group_by: str | None = None,
+        scope_priority: Sequence[str] | None = None,
+        scope_tag: Sequence[str] | None = None,
+        left_out_status: Sequence[str] | None = None,
+        left_out_tag: Sequence[str] | None = None,
+        if_none_match: None = None,
+    ) -> str: ...
+    @overload
+    def export_progress_groups(
+        self,
+        project_id: str,
+        *,
+        group_by: str | None = None,
+        scope_priority: Sequence[str] | None = None,
+        scope_tag: Sequence[str] | None = None,
+        left_out_status: Sequence[str] | None = None,
+        left_out_tag: Sequence[str] | None = None,
+        if_none_match: str,
+    ) -> str | NotModifiedType: ...
+    def export_progress_groups(
+        self,
+        project_id: str,
+        *,
+        group_by: str | None = None,
+        scope_priority: Sequence[str] | None = None,
+        scope_tag: Sequence[str] | None = None,
+        left_out_status: Sequence[str] | None = None,
+        left_out_tag: Sequence[str] | None = None,
+        if_none_match: str | None = None,
+    ) -> str | NotModifiedType:
+        """A project's progress breakdown, its groups as CSV.
+
+        `GET /v1/projects/{project_id}/progress-breakdown/groups.csv` · scope `projects:read` · `if_none_match=<etag>` → `NotModified` when unchanged
+        """
+        return cast(
+            "str | NotModifiedType",
+            self._client._call(
+                _OPS["projects.export_progress_groups"],
+                path=(project_id,),
+                query={
+                    "group_by": group_by,
+                    "scope_priority": scope_priority,
+                    "scope_tag": scope_tag,
+                    "left_out_status": left_out_status,
+                    "left_out_tag": left_out_tag,
+                },
+                if_none_match=if_none_match,
+            ),
+        )
+
+    @overload
+    def export_progress_tasks(
+        self,
+        project_id: str,
+        *,
+        group_by: str | None = None,
+        scope_priority: Sequence[str] | None = None,
+        scope_tag: Sequence[str] | None = None,
+        left_out_status: Sequence[str] | None = None,
+        left_out_tag: Sequence[str] | None = None,
+        if_none_match: None = None,
+    ) -> str: ...
+    @overload
+    def export_progress_tasks(
+        self,
+        project_id: str,
+        *,
+        group_by: str | None = None,
+        scope_priority: Sequence[str] | None = None,
+        scope_tag: Sequence[str] | None = None,
+        left_out_status: Sequence[str] | None = None,
+        left_out_tag: Sequence[str] | None = None,
+        if_none_match: str,
+    ) -> str | NotModifiedType: ...
+    def export_progress_tasks(
+        self,
+        project_id: str,
+        *,
+        group_by: str | None = None,
+        scope_priority: Sequence[str] | None = None,
+        scope_tag: Sequence[str] | None = None,
+        left_out_status: Sequence[str] | None = None,
+        left_out_tag: Sequence[str] | None = None,
+        if_none_match: str | None = None,
+    ) -> str | NotModifiedType:
+        """A project's progress breakdown, its tasks as CSV.
+
+        `GET /v1/projects/{project_id}/progress-breakdown/tasks.csv` · scope `projects:read` · `if_none_match=<etag>` → `NotModified` when unchanged
+        """
+        return cast(
+            "str | NotModifiedType",
+            self._client._call(
+                _OPS["projects.export_progress_tasks"],
+                path=(project_id,),
+                query={
+                    "group_by": group_by,
+                    "scope_priority": scope_priority,
+                    "scope_tag": scope_tag,
+                    "left_out_status": left_out_status,
+                    "left_out_tag": left_out_tag,
+                },
+                if_none_match=if_none_match,
+            ),
+        )
+
+    def record_progress_export(
+        self, project_id: str, body: models.ProgressExportIn | Mapping[str, Any]
+    ) -> models.ProgressExportReceipt:
+        """Record a PDF or PNG export of a project's progress breakdown.
+
+        `POST /v1/projects/{project_id}/progress-breakdown/exports` · scope `projects:read`
+        """
+        return cast(
+            "models.ProgressExportReceipt",
+            self._client._call(_OPS["projects.record_progress_export"], path=(project_id,), body=body),
+        )
+
+    @overload
+    def get_progress_settings(self, project_id: str, *, if_none_match: None = None) -> models.ProgressSettingsOut: ...
+    @overload
+    def get_progress_settings(
+        self, project_id: str, *, if_none_match: str
+    ) -> models.ProgressSettingsOut | NotModifiedType: ...
+    def get_progress_settings(
+        self, project_id: str, *, if_none_match: str | None = None
+    ) -> models.ProgressSettingsOut | NotModifiedType:
+        """Read a project's progress breakdown settings.
+
+        `GET /v1/projects/{project_id}/progress-breakdown/settings` · scope `projects:read` · `if_none_match=<etag>` → `NotModified` when unchanged
+        """
+        return cast(
+            "models.ProgressSettingsOut | NotModifiedType",
+            self._client._call(_OPS["projects.get_progress_settings"], path=(project_id,), if_none_match=if_none_match),
+        )
+
+    def set_progress_settings(
+        self, project_id: str, body: models.ProgressSettingsIn | Mapping[str, Any]
+    ) -> models.ProgressSettingsOut:
+        """Replace a project's progress breakdown settings.
+
+        `PUT /v1/projects/{project_id}/progress-breakdown/settings` · scope `projects:write`
+        """
+        return cast(
+            "models.ProgressSettingsOut",
+            self._client._call(_OPS["projects.set_progress_settings"], path=(project_id,), body=body),
+        )
+
+    @overload
+    def list_tags(self, project_id: str, *, if_none_match: None = None) -> models.ProjectTagsOut: ...
+    @overload
+    def list_tags(self, project_id: str, *, if_none_match: str) -> models.ProjectTagsOut | NotModifiedType: ...
+    def list_tags(
+        self, project_id: str, *, if_none_match: str | None = None
+    ) -> models.ProjectTagsOut | NotModifiedType:
+        """The tags on a project's tasks, with how many carry each.
+
+        `GET /v1/projects/{project_id}/tags` · scope `projects:read` · `if_none_match=<etag>` → `NotModified` when unchanged
+        """
+        return cast(
+            "models.ProjectTagsOut | NotModifiedType",
+            self._client._call(_OPS["projects.list_tags"], path=(project_id,), if_none_match=if_none_match),
+        )
+
     get = read
     """Alias of `read`."""
 
@@ -642,7 +865,7 @@ class TasksResource:
     ) -> Page[models.TaskCardView]:
         """List / search tasks (the filter grammar; `filter[search]` is search).
 
-        `GET /v1/tasks` · scope `tasks:read` · a `Page` — iterate it for every item · filter keys: status, priority, assignee, project, tags, due_after, due_before, created_after, created_before, overdue, search, search_fields, task_type, created_via, review, parent, blocked, has_subtasks, blocks, created_by
+        `GET /v1/tasks` · scope `tasks:read` · a `Page` — iterate it for every item · filter keys: status, priority, assignee, project, tags, due_after, due_before, created_after, created_before, overdue, search, search_fields, task_type, created_via, review, parent, blocked, has_subtasks, blocks, created_by, progress
         """
         return cast(
             "Page[models.TaskCardView]",
@@ -2625,6 +2848,460 @@ class WorkloadResource:
     """Alias of `read`."""
 
 
+class ChangesResource:
+    """What changed over a period in a project, sprint, milestone or your own work: completed, reopened, blocked, slipped, reassigned, moved, created, discussed."""
+
+    def __init__(self, client: SyncCore) -> None:
+        self._client = client
+
+    @overload
+    def read(
+        self,
+        org_id: str,
+        *,
+        since: str,
+        project_id: str | None = None,
+        sprint_id: str | None = None,
+        milestone_id: str | None = None,
+        mine: bool | None = None,
+        until: str | None = None,
+        time_zone: str | None = None,
+        week_start: str | None = None,
+        kinds: Sequence[str] | None = None,
+        if_none_match: None = None,
+    ) -> models.ChangesOut: ...
+    @overload
+    def read(
+        self,
+        org_id: str,
+        *,
+        since: str,
+        project_id: str | None = None,
+        sprint_id: str | None = None,
+        milestone_id: str | None = None,
+        mine: bool | None = None,
+        until: str | None = None,
+        time_zone: str | None = None,
+        week_start: str | None = None,
+        kinds: Sequence[str] | None = None,
+        if_none_match: str,
+    ) -> models.ChangesOut | NotModifiedType: ...
+    def read(
+        self,
+        org_id: str,
+        *,
+        since: str,
+        project_id: str | None = None,
+        sprint_id: str | None = None,
+        milestone_id: str | None = None,
+        mine: bool | None = None,
+        until: str | None = None,
+        time_zone: str | None = None,
+        week_start: str | None = None,
+        kinds: Sequence[str] | None = None,
+        if_none_match: str | None = None,
+    ) -> models.ChangesOut | NotModifiedType:
+        """What changed in a project, sprint, milestone or your work over a period.
+
+        `GET /v1/organizations/{org_id}/changes` · scope `tasks:read` · `if_none_match=<etag>` → `NotModified` when unchanged
+        """
+        return cast(
+            "models.ChangesOut | NotModifiedType",
+            self._client._call(
+                _OPS["changes.read"],
+                path=(org_id,),
+                query={
+                    "project_id": project_id,
+                    "sprint_id": sprint_id,
+                    "milestone_id": milestone_id,
+                    "mine": mine,
+                    "since": since,
+                    "until": until,
+                    "time_zone": time_zone,
+                    "week_start": week_start,
+                    "kinds": kinds,
+                },
+                if_none_match=if_none_match,
+            ),
+        )
+
+    @overload
+    def export(
+        self,
+        org_id: str,
+        *,
+        since: str,
+        project_id: str | None = None,
+        sprint_id: str | None = None,
+        milestone_id: str | None = None,
+        mine: bool | None = None,
+        until: str | None = None,
+        time_zone: str | None = None,
+        week_start: str | None = None,
+        kinds: Sequence[str] | None = None,
+        if_none_match: None = None,
+    ) -> str: ...
+    @overload
+    def export(
+        self,
+        org_id: str,
+        *,
+        since: str,
+        project_id: str | None = None,
+        sprint_id: str | None = None,
+        milestone_id: str | None = None,
+        mine: bool | None = None,
+        until: str | None = None,
+        time_zone: str | None = None,
+        week_start: str | None = None,
+        kinds: Sequence[str] | None = None,
+        if_none_match: str,
+    ) -> str | NotModifiedType: ...
+    def export(
+        self,
+        org_id: str,
+        *,
+        since: str,
+        project_id: str | None = None,
+        sprint_id: str | None = None,
+        milestone_id: str | None = None,
+        mine: bool | None = None,
+        until: str | None = None,
+        time_zone: str | None = None,
+        week_start: str | None = None,
+        kinds: Sequence[str] | None = None,
+        if_none_match: str | None = None,
+    ) -> str | NotModifiedType:
+        """Export what changed over a period as CSV.
+
+        `GET /v1/organizations/{org_id}/changes.csv` · scope `tasks:read` · `if_none_match=<etag>` → `NotModified` when unchanged
+        """
+        return cast(
+            "str | NotModifiedType",
+            self._client._call(
+                _OPS["changes.export"],
+                path=(org_id,),
+                query={
+                    "project_id": project_id,
+                    "sprint_id": sprint_id,
+                    "milestone_id": milestone_id,
+                    "mine": mine,
+                    "since": since,
+                    "until": until,
+                    "time_zone": time_zone,
+                    "week_start": week_start,
+                    "kinds": kinds,
+                },
+                if_none_match=if_none_match,
+            ),
+        )
+
+    get = read
+    """Alias of `read`."""
+
+
+class ReleaseNotesResource:
+    """The facts release notes are written from: a sprint's or a project period's completed work, what is not finished, what carried over."""
+
+    def __init__(self, client: SyncCore) -> None:
+        self._client = client
+
+    @overload
+    def read(
+        self,
+        org_id: str,
+        *,
+        sprint_id: str | None = None,
+        project_id: str | None = None,
+        since: str | None = None,
+        until: str | None = None,
+        time_zone: str | None = None,
+        week_start: str | None = None,
+        tag: str | None = None,
+        milestone_id: str | None = None,
+        group_by: str | None = None,
+        if_none_match: None = None,
+    ) -> models.ReleaseNotesOut: ...
+    @overload
+    def read(
+        self,
+        org_id: str,
+        *,
+        sprint_id: str | None = None,
+        project_id: str | None = None,
+        since: str | None = None,
+        until: str | None = None,
+        time_zone: str | None = None,
+        week_start: str | None = None,
+        tag: str | None = None,
+        milestone_id: str | None = None,
+        group_by: str | None = None,
+        if_none_match: str,
+    ) -> models.ReleaseNotesOut | NotModifiedType: ...
+    def read(
+        self,
+        org_id: str,
+        *,
+        sprint_id: str | None = None,
+        project_id: str | None = None,
+        since: str | None = None,
+        until: str | None = None,
+        time_zone: str | None = None,
+        week_start: str | None = None,
+        tag: str | None = None,
+        milestone_id: str | None = None,
+        group_by: str | None = None,
+        if_none_match: str | None = None,
+    ) -> models.ReleaseNotesOut | NotModifiedType:
+        """The facts release notes are written from (a sprint, or a project period).
+
+        `GET /v1/organizations/{org_id}/release-notes` · scope `tasks:read` · `if_none_match=<etag>` → `NotModified` when unchanged
+        """
+        return cast(
+            "models.ReleaseNotesOut | NotModifiedType",
+            self._client._call(
+                _OPS["release-notes.read"],
+                path=(org_id,),
+                query={
+                    "sprint_id": sprint_id,
+                    "project_id": project_id,
+                    "since": since,
+                    "until": until,
+                    "time_zone": time_zone,
+                    "week_start": week_start,
+                    "tag": tag,
+                    "milestone_id": milestone_id,
+                    "group_by": group_by,
+                },
+                if_none_match=if_none_match,
+            ),
+        )
+
+    @overload
+    def export(
+        self,
+        org_id: str,
+        *,
+        sprint_id: str | None = None,
+        project_id: str | None = None,
+        since: str | None = None,
+        until: str | None = None,
+        time_zone: str | None = None,
+        week_start: str | None = None,
+        tag: str | None = None,
+        milestone_id: str | None = None,
+        group_by: str | None = None,
+        if_none_match: None = None,
+    ) -> str: ...
+    @overload
+    def export(
+        self,
+        org_id: str,
+        *,
+        sprint_id: str | None = None,
+        project_id: str | None = None,
+        since: str | None = None,
+        until: str | None = None,
+        time_zone: str | None = None,
+        week_start: str | None = None,
+        tag: str | None = None,
+        milestone_id: str | None = None,
+        group_by: str | None = None,
+        if_none_match: str,
+    ) -> str | NotModifiedType: ...
+    def export(
+        self,
+        org_id: str,
+        *,
+        sprint_id: str | None = None,
+        project_id: str | None = None,
+        since: str | None = None,
+        until: str | None = None,
+        time_zone: str | None = None,
+        week_start: str | None = None,
+        tag: str | None = None,
+        milestone_id: str | None = None,
+        group_by: str | None = None,
+        if_none_match: str | None = None,
+    ) -> str | NotModifiedType:
+        """Export the release notes facts as CSV.
+
+        `GET /v1/organizations/{org_id}/release-notes.csv` · scope `tasks:read` · `if_none_match=<etag>` → `NotModified` when unchanged
+        """
+        return cast(
+            "str | NotModifiedType",
+            self._client._call(
+                _OPS["release-notes.export"],
+                path=(org_id,),
+                query={
+                    "sprint_id": sprint_id,
+                    "project_id": project_id,
+                    "since": since,
+                    "until": until,
+                    "time_zone": time_zone,
+                    "week_start": week_start,
+                    "tag": tag,
+                    "milestone_id": milestone_id,
+                    "group_by": group_by,
+                },
+                if_none_match=if_none_match,
+            ),
+        )
+
+    get = read
+    """Alias of `read`."""
+
+
+class SprintPlanResource:
+    """A proposal of what to put in a sprint: candidates in a stated order with reasons, a size range from the team's recent pace, what will not fit. Files nothing."""
+
+    def __init__(self, client: SyncCore) -> None:
+        self._client = client
+
+    @overload
+    def read(
+        self,
+        org_id: str,
+        *,
+        project_id: str,
+        sprint_id: str | None = None,
+        start_date: str | None = None,
+        weeks: int | None = None,
+        if_none_match: None = None,
+    ) -> models.SprintPlanOut: ...
+    @overload
+    def read(
+        self,
+        org_id: str,
+        *,
+        project_id: str,
+        sprint_id: str | None = None,
+        start_date: str | None = None,
+        weeks: int | None = None,
+        if_none_match: str,
+    ) -> models.SprintPlanOut | NotModifiedType: ...
+    def read(
+        self,
+        org_id: str,
+        *,
+        project_id: str,
+        sprint_id: str | None = None,
+        start_date: str | None = None,
+        weeks: int | None = None,
+        if_none_match: str | None = None,
+    ) -> models.SprintPlanOut | NotModifiedType:
+        """A proposal of what to put in a sprint (read-only).
+
+        `GET /v1/organizations/{org_id}/sprint-plan` · scope `tasks:read` · `if_none_match=<etag>` → `NotModified` when unchanged
+        """
+        return cast(
+            "models.SprintPlanOut | NotModifiedType",
+            self._client._call(
+                _OPS["sprint-plan.read"],
+                path=(org_id,),
+                query={"project_id": project_id, "sprint_id": sprint_id, "start_date": start_date, "weeks": weeks},
+                if_none_match=if_none_match,
+            ),
+        )
+
+    @overload
+    def export(
+        self,
+        org_id: str,
+        *,
+        project_id: str,
+        sprint_id: str | None = None,
+        start_date: str | None = None,
+        weeks: int | None = None,
+        if_none_match: None = None,
+    ) -> str: ...
+    @overload
+    def export(
+        self,
+        org_id: str,
+        *,
+        project_id: str,
+        sprint_id: str | None = None,
+        start_date: str | None = None,
+        weeks: int | None = None,
+        if_none_match: str,
+    ) -> str | NotModifiedType: ...
+    def export(
+        self,
+        org_id: str,
+        *,
+        project_id: str,
+        sprint_id: str | None = None,
+        start_date: str | None = None,
+        weeks: int | None = None,
+        if_none_match: str | None = None,
+    ) -> str | NotModifiedType:
+        """Export a sprint plan proposal as CSV.
+
+        `GET /v1/organizations/{org_id}/sprint-plan.csv` · scope `tasks:read` · `if_none_match=<etag>` → `NotModified` when unchanged
+        """
+        return cast(
+            "str | NotModifiedType",
+            self._client._call(
+                _OPS["sprint-plan.export"],
+                path=(org_id,),
+                query={"project_id": project_id, "sprint_id": sprint_id, "start_date": start_date, "weeks": weeks},
+                if_none_match=if_none_match,
+            ),
+        )
+
+    get = read
+    """Alias of `read`."""
+
+
+class RisksResource:
+    """The milestones, goals and sprints likely to slip, worst first: a level from stated rules, the facts behind it, the tasks causing it."""
+
+    def __init__(self, client: SyncCore) -> None:
+        self._client = client
+
+    @overload
+    def read(self, org_id: str, *, project_id: str | None = None, if_none_match: None = None) -> models.RisksOut: ...
+    @overload
+    def read(
+        self, org_id: str, *, project_id: str | None = None, if_none_match: str
+    ) -> models.RisksOut | NotModifiedType: ...
+    def read(
+        self, org_id: str, *, project_id: str | None = None, if_none_match: str | None = None
+    ) -> models.RisksOut | NotModifiedType:
+        """The milestones, goals and sprints likely to slip, worst first.
+
+        `GET /v1/organizations/{org_id}/risks` · scope `tasks:read` · `if_none_match=<etag>` → `NotModified` when unchanged
+        """
+        return cast(
+            "models.RisksOut | NotModifiedType",
+            self._client._call(
+                _OPS["risks.read"], path=(org_id,), query={"project_id": project_id}, if_none_match=if_none_match
+            ),
+        )
+
+    @overload
+    def export(self, org_id: str, *, project_id: str | None = None, if_none_match: None = None) -> str: ...
+    @overload
+    def export(self, org_id: str, *, project_id: str | None = None, if_none_match: str) -> str | NotModifiedType: ...
+    def export(
+        self, org_id: str, *, project_id: str | None = None, if_none_match: str | None = None
+    ) -> str | NotModifiedType:
+        """Export the risk radar as CSV.
+
+        `GET /v1/organizations/{org_id}/risks.csv` · scope `tasks:read` · `if_none_match=<etag>` → `NotModified` when unchanged
+        """
+        return cast(
+            "str | NotModifiedType",
+            self._client._call(
+                _OPS["risks.export"], path=(org_id,), query={"project_id": project_id}, if_none_match=if_none_match
+            ),
+        )
+
+    get = read
+    """Alias of `read`."""
+
+
 class GoalsResource:
     """Goals: named containers of a project's tasks."""
 
@@ -2986,11 +3663,13 @@ class AuditResource:
         *,
         org_id: str,
         cursor: str | None = None,
+        hide_routine: bool | None = None,
         resource_type: str | None = None,
         resource_id: str | None = None,
         project_id: str | None = None,
         action: str | None = None,
         actor: str | None = None,
+        category: str | None = None,
         from_: str | None = None,
         to: str | None = None,
         limit: int | None = None,
@@ -3005,12 +3684,14 @@ class AuditResource:
                 _OPS["audit.list"],
                 query={
                     "cursor": cursor,
+                    "hide_routine": hide_routine,
                     "org_id": org_id,
                     "resource_type": resource_type,
                     "resource_id": resource_id,
                     "project_id": project_id,
                     "action": action,
                     "actor": actor,
+                    "category": category,
                     "from": from_,
                     "to": to,
                     "limit": limit,
@@ -3028,6 +3709,7 @@ class AuditResource:
         project_id: str | None = None,
         action: str | None = None,
         actor: str | None = None,
+        category: str | None = None,
         from_: str | None = None,
         to: str | None = None,
         limit: int | None = None,
@@ -3043,6 +3725,7 @@ class AuditResource:
         project_id: str | None = None,
         action: str | None = None,
         actor: str | None = None,
+        category: str | None = None,
         from_: str | None = None,
         to: str | None = None,
         limit: int | None = None,
@@ -3057,6 +3740,7 @@ class AuditResource:
         project_id: str | None = None,
         action: str | None = None,
         actor: str | None = None,
+        category: str | None = None,
         from_: str | None = None,
         to: str | None = None,
         limit: int | None = None,
@@ -3077,6 +3761,7 @@ class AuditResource:
                     "project_id": project_id,
                     "action": action,
                     "actor": actor,
+                    "category": category,
                     "from": from_,
                     "to": to,
                     "limit": limit,
@@ -3095,6 +3780,7 @@ class AuditResource:
         project_id: str | None = None,
         action: str | None = None,
         actor: str | None = None,
+        category: str | None = None,
         from_: str | None = None,
         to: str | None = None,
         limit: int | None = None,
@@ -3110,6 +3796,7 @@ class AuditResource:
         project_id: str | None = None,
         action: str | None = None,
         actor: str | None = None,
+        category: str | None = None,
         from_: str | None = None,
         to: str | None = None,
         limit: int | None = None,
@@ -3124,6 +3811,7 @@ class AuditResource:
         project_id: str | None = None,
         action: str | None = None,
         actor: str | None = None,
+        category: str | None = None,
         from_: str | None = None,
         to: str | None = None,
         limit: int | None = None,
@@ -3144,8 +3832,88 @@ class AuditResource:
                     "project_id": project_id,
                     "action": action,
                     "actor": actor,
+                    "category": category,
                     "from": from_,
                     "to": to,
+                    "limit": limit,
+                },
+                if_none_match=if_none_match,
+            ),
+        )
+
+    @overload
+    def search(
+        self,
+        *,
+        org_id: str,
+        since: str | None = None,
+        until: str | None = None,
+        time_zone: str | None = None,
+        week_start: str | None = None,
+        category: str | None = None,
+        action: str | None = None,
+        actor: str | None = None,
+        resource_type: str | None = None,
+        resource_id: str | None = None,
+        project_id: str | None = None,
+        limit: int | None = None,
+        if_none_match: None = None,
+    ) -> models.AuditSearch: ...
+    @overload
+    def search(
+        self,
+        *,
+        org_id: str,
+        since: str | None = None,
+        until: str | None = None,
+        time_zone: str | None = None,
+        week_start: str | None = None,
+        category: str | None = None,
+        action: str | None = None,
+        actor: str | None = None,
+        resource_type: str | None = None,
+        resource_id: str | None = None,
+        project_id: str | None = None,
+        limit: int | None = None,
+        if_none_match: str,
+    ) -> models.AuditSearch | NotModifiedType: ...
+    def search(
+        self,
+        *,
+        org_id: str,
+        since: str | None = None,
+        until: str | None = None,
+        time_zone: str | None = None,
+        week_start: str | None = None,
+        category: str | None = None,
+        action: str | None = None,
+        actor: str | None = None,
+        resource_type: str | None = None,
+        resource_id: str | None = None,
+        project_id: str | None = None,
+        limit: int | None = None,
+        if_none_match: str | None = None,
+    ) -> models.AuditSearch | NotModifiedType:
+        """Search the audit log for evidence: counts, then readable events (owner / admin; M5).
+
+        `GET /v1/audit/search` · scope `admin` · `if_none_match=<etag>` → `NotModified` when unchanged
+        """
+        return cast(
+            "models.AuditSearch | NotModifiedType",
+            self._client._call(
+                _OPS["audit.search"],
+                query={
+                    "org_id": org_id,
+                    "since": since,
+                    "until": until,
+                    "time_zone": time_zone,
+                    "week_start": week_start,
+                    "category": category,
+                    "action": action,
+                    "actor": actor,
+                    "resource_type": resource_type,
+                    "resource_id": resource_id,
+                    "project_id": project_id,
                     "limit": limit,
                 },
                 if_none_match=if_none_match,
@@ -3739,6 +4507,233 @@ class AsyncProjectsResource:
         """
         return cast("models.ProjectsReordered", await self._client._call(_OPS["projects.reorder"], body=body))
 
+    @overload
+    async def progress_breakdown(
+        self,
+        project_id: str,
+        *,
+        group_by: str | None = None,
+        scope_priority: Sequence[str] | None = None,
+        scope_tag: Sequence[str] | None = None,
+        left_out_status: Sequence[str] | None = None,
+        left_out_tag: Sequence[str] | None = None,
+        if_none_match: None = None,
+    ) -> models.ProgressBreakdownOut: ...
+    @overload
+    async def progress_breakdown(
+        self,
+        project_id: str,
+        *,
+        group_by: str | None = None,
+        scope_priority: Sequence[str] | None = None,
+        scope_tag: Sequence[str] | None = None,
+        left_out_status: Sequence[str] | None = None,
+        left_out_tag: Sequence[str] | None = None,
+        if_none_match: str,
+    ) -> models.ProgressBreakdownOut | NotModifiedType: ...
+    async def progress_breakdown(
+        self,
+        project_id: str,
+        *,
+        group_by: str | None = None,
+        scope_priority: Sequence[str] | None = None,
+        scope_tag: Sequence[str] | None = None,
+        left_out_status: Sequence[str] | None = None,
+        left_out_tag: Sequence[str] | None = None,
+        if_none_match: str | None = None,
+    ) -> models.ProgressBreakdownOut | NotModifiedType:
+        """A project's progress, overall and per group (subtasks counted).
+
+        `GET /v1/projects/{project_id}/progress-breakdown` · scope `projects:read` · `if_none_match=<etag>` → `NotModified` when unchanged
+        """
+        return cast(
+            "models.ProgressBreakdownOut | NotModifiedType",
+            await self._client._call(
+                _OPS["projects.progress_breakdown"],
+                path=(project_id,),
+                query={
+                    "group_by": group_by,
+                    "scope_priority": scope_priority,
+                    "scope_tag": scope_tag,
+                    "left_out_status": left_out_status,
+                    "left_out_tag": left_out_tag,
+                },
+                if_none_match=if_none_match,
+            ),
+        )
+
+    @overload
+    async def export_progress_groups(
+        self,
+        project_id: str,
+        *,
+        group_by: str | None = None,
+        scope_priority: Sequence[str] | None = None,
+        scope_tag: Sequence[str] | None = None,
+        left_out_status: Sequence[str] | None = None,
+        left_out_tag: Sequence[str] | None = None,
+        if_none_match: None = None,
+    ) -> str: ...
+    @overload
+    async def export_progress_groups(
+        self,
+        project_id: str,
+        *,
+        group_by: str | None = None,
+        scope_priority: Sequence[str] | None = None,
+        scope_tag: Sequence[str] | None = None,
+        left_out_status: Sequence[str] | None = None,
+        left_out_tag: Sequence[str] | None = None,
+        if_none_match: str,
+    ) -> str | NotModifiedType: ...
+    async def export_progress_groups(
+        self,
+        project_id: str,
+        *,
+        group_by: str | None = None,
+        scope_priority: Sequence[str] | None = None,
+        scope_tag: Sequence[str] | None = None,
+        left_out_status: Sequence[str] | None = None,
+        left_out_tag: Sequence[str] | None = None,
+        if_none_match: str | None = None,
+    ) -> str | NotModifiedType:
+        """A project's progress breakdown, its groups as CSV.
+
+        `GET /v1/projects/{project_id}/progress-breakdown/groups.csv` · scope `projects:read` · `if_none_match=<etag>` → `NotModified` when unchanged
+        """
+        return cast(
+            "str | NotModifiedType",
+            await self._client._call(
+                _OPS["projects.export_progress_groups"],
+                path=(project_id,),
+                query={
+                    "group_by": group_by,
+                    "scope_priority": scope_priority,
+                    "scope_tag": scope_tag,
+                    "left_out_status": left_out_status,
+                    "left_out_tag": left_out_tag,
+                },
+                if_none_match=if_none_match,
+            ),
+        )
+
+    @overload
+    async def export_progress_tasks(
+        self,
+        project_id: str,
+        *,
+        group_by: str | None = None,
+        scope_priority: Sequence[str] | None = None,
+        scope_tag: Sequence[str] | None = None,
+        left_out_status: Sequence[str] | None = None,
+        left_out_tag: Sequence[str] | None = None,
+        if_none_match: None = None,
+    ) -> str: ...
+    @overload
+    async def export_progress_tasks(
+        self,
+        project_id: str,
+        *,
+        group_by: str | None = None,
+        scope_priority: Sequence[str] | None = None,
+        scope_tag: Sequence[str] | None = None,
+        left_out_status: Sequence[str] | None = None,
+        left_out_tag: Sequence[str] | None = None,
+        if_none_match: str,
+    ) -> str | NotModifiedType: ...
+    async def export_progress_tasks(
+        self,
+        project_id: str,
+        *,
+        group_by: str | None = None,
+        scope_priority: Sequence[str] | None = None,
+        scope_tag: Sequence[str] | None = None,
+        left_out_status: Sequence[str] | None = None,
+        left_out_tag: Sequence[str] | None = None,
+        if_none_match: str | None = None,
+    ) -> str | NotModifiedType:
+        """A project's progress breakdown, its tasks as CSV.
+
+        `GET /v1/projects/{project_id}/progress-breakdown/tasks.csv` · scope `projects:read` · `if_none_match=<etag>` → `NotModified` when unchanged
+        """
+        return cast(
+            "str | NotModifiedType",
+            await self._client._call(
+                _OPS["projects.export_progress_tasks"],
+                path=(project_id,),
+                query={
+                    "group_by": group_by,
+                    "scope_priority": scope_priority,
+                    "scope_tag": scope_tag,
+                    "left_out_status": left_out_status,
+                    "left_out_tag": left_out_tag,
+                },
+                if_none_match=if_none_match,
+            ),
+        )
+
+    async def record_progress_export(
+        self, project_id: str, body: models.ProgressExportIn | Mapping[str, Any]
+    ) -> models.ProgressExportReceipt:
+        """Record a PDF or PNG export of a project's progress breakdown.
+
+        `POST /v1/projects/{project_id}/progress-breakdown/exports` · scope `projects:read`
+        """
+        return cast(
+            "models.ProgressExportReceipt",
+            await self._client._call(_OPS["projects.record_progress_export"], path=(project_id,), body=body),
+        )
+
+    @overload
+    async def get_progress_settings(
+        self, project_id: str, *, if_none_match: None = None
+    ) -> models.ProgressSettingsOut: ...
+    @overload
+    async def get_progress_settings(
+        self, project_id: str, *, if_none_match: str
+    ) -> models.ProgressSettingsOut | NotModifiedType: ...
+    async def get_progress_settings(
+        self, project_id: str, *, if_none_match: str | None = None
+    ) -> models.ProgressSettingsOut | NotModifiedType:
+        """Read a project's progress breakdown settings.
+
+        `GET /v1/projects/{project_id}/progress-breakdown/settings` · scope `projects:read` · `if_none_match=<etag>` → `NotModified` when unchanged
+        """
+        return cast(
+            "models.ProgressSettingsOut | NotModifiedType",
+            await self._client._call(
+                _OPS["projects.get_progress_settings"], path=(project_id,), if_none_match=if_none_match
+            ),
+        )
+
+    async def set_progress_settings(
+        self, project_id: str, body: models.ProgressSettingsIn | Mapping[str, Any]
+    ) -> models.ProgressSettingsOut:
+        """Replace a project's progress breakdown settings.
+
+        `PUT /v1/projects/{project_id}/progress-breakdown/settings` · scope `projects:write`
+        """
+        return cast(
+            "models.ProgressSettingsOut",
+            await self._client._call(_OPS["projects.set_progress_settings"], path=(project_id,), body=body),
+        )
+
+    @overload
+    async def list_tags(self, project_id: str, *, if_none_match: None = None) -> models.ProjectTagsOut: ...
+    @overload
+    async def list_tags(self, project_id: str, *, if_none_match: str) -> models.ProjectTagsOut | NotModifiedType: ...
+    async def list_tags(
+        self, project_id: str, *, if_none_match: str | None = None
+    ) -> models.ProjectTagsOut | NotModifiedType:
+        """The tags on a project's tasks, with how many carry each.
+
+        `GET /v1/projects/{project_id}/tags` · scope `projects:read` · `if_none_match=<etag>` → `NotModified` when unchanged
+        """
+        return cast(
+            "models.ProjectTagsOut | NotModifiedType",
+            await self._client._call(_OPS["projects.list_tags"], path=(project_id,), if_none_match=if_none_match),
+        )
+
     get = read
     """Alias of `read`."""
 
@@ -3982,7 +4977,7 @@ class AsyncTasksResource:
     ) -> AsyncPage[models.TaskCardView]:
         """List / search tasks (the filter grammar; `filter[search]` is search).
 
-        `GET /v1/tasks` · scope `tasks:read` · a `Page` — iterate it for every item · filter keys: status, priority, assignee, project, tags, due_after, due_before, created_after, created_before, overdue, search, search_fields, task_type, created_via, review, parent, blocked, has_subtasks, blocks, created_by
+        `GET /v1/tasks` · scope `tasks:read` · a `Page` — iterate it for every item · filter keys: status, priority, assignee, project, tags, due_after, due_before, created_after, created_before, overdue, search, search_fields, task_type, created_via, review, parent, blocked, has_subtasks, blocks, created_by, progress
         """
         return cast(
             "AsyncPage[models.TaskCardView]",
@@ -6023,6 +7018,464 @@ class AsyncWorkloadResource:
     """Alias of `read`."""
 
 
+class AsyncChangesResource:
+    """What changed over a period in a project, sprint, milestone or your own work: completed, reopened, blocked, slipped, reassigned, moved, created, discussed."""
+
+    def __init__(self, client: AsyncCore) -> None:
+        self._client = client
+
+    @overload
+    async def read(
+        self,
+        org_id: str,
+        *,
+        since: str,
+        project_id: str | None = None,
+        sprint_id: str | None = None,
+        milestone_id: str | None = None,
+        mine: bool | None = None,
+        until: str | None = None,
+        time_zone: str | None = None,
+        week_start: str | None = None,
+        kinds: Sequence[str] | None = None,
+        if_none_match: None = None,
+    ) -> models.ChangesOut: ...
+    @overload
+    async def read(
+        self,
+        org_id: str,
+        *,
+        since: str,
+        project_id: str | None = None,
+        sprint_id: str | None = None,
+        milestone_id: str | None = None,
+        mine: bool | None = None,
+        until: str | None = None,
+        time_zone: str | None = None,
+        week_start: str | None = None,
+        kinds: Sequence[str] | None = None,
+        if_none_match: str,
+    ) -> models.ChangesOut | NotModifiedType: ...
+    async def read(
+        self,
+        org_id: str,
+        *,
+        since: str,
+        project_id: str | None = None,
+        sprint_id: str | None = None,
+        milestone_id: str | None = None,
+        mine: bool | None = None,
+        until: str | None = None,
+        time_zone: str | None = None,
+        week_start: str | None = None,
+        kinds: Sequence[str] | None = None,
+        if_none_match: str | None = None,
+    ) -> models.ChangesOut | NotModifiedType:
+        """What changed in a project, sprint, milestone or your work over a period.
+
+        `GET /v1/organizations/{org_id}/changes` · scope `tasks:read` · `if_none_match=<etag>` → `NotModified` when unchanged
+        """
+        return cast(
+            "models.ChangesOut | NotModifiedType",
+            await self._client._call(
+                _OPS["changes.read"],
+                path=(org_id,),
+                query={
+                    "project_id": project_id,
+                    "sprint_id": sprint_id,
+                    "milestone_id": milestone_id,
+                    "mine": mine,
+                    "since": since,
+                    "until": until,
+                    "time_zone": time_zone,
+                    "week_start": week_start,
+                    "kinds": kinds,
+                },
+                if_none_match=if_none_match,
+            ),
+        )
+
+    @overload
+    async def export(
+        self,
+        org_id: str,
+        *,
+        since: str,
+        project_id: str | None = None,
+        sprint_id: str | None = None,
+        milestone_id: str | None = None,
+        mine: bool | None = None,
+        until: str | None = None,
+        time_zone: str | None = None,
+        week_start: str | None = None,
+        kinds: Sequence[str] | None = None,
+        if_none_match: None = None,
+    ) -> str: ...
+    @overload
+    async def export(
+        self,
+        org_id: str,
+        *,
+        since: str,
+        project_id: str | None = None,
+        sprint_id: str | None = None,
+        milestone_id: str | None = None,
+        mine: bool | None = None,
+        until: str | None = None,
+        time_zone: str | None = None,
+        week_start: str | None = None,
+        kinds: Sequence[str] | None = None,
+        if_none_match: str,
+    ) -> str | NotModifiedType: ...
+    async def export(
+        self,
+        org_id: str,
+        *,
+        since: str,
+        project_id: str | None = None,
+        sprint_id: str | None = None,
+        milestone_id: str | None = None,
+        mine: bool | None = None,
+        until: str | None = None,
+        time_zone: str | None = None,
+        week_start: str | None = None,
+        kinds: Sequence[str] | None = None,
+        if_none_match: str | None = None,
+    ) -> str | NotModifiedType:
+        """Export what changed over a period as CSV.
+
+        `GET /v1/organizations/{org_id}/changes.csv` · scope `tasks:read` · `if_none_match=<etag>` → `NotModified` when unchanged
+        """
+        return cast(
+            "str | NotModifiedType",
+            await self._client._call(
+                _OPS["changes.export"],
+                path=(org_id,),
+                query={
+                    "project_id": project_id,
+                    "sprint_id": sprint_id,
+                    "milestone_id": milestone_id,
+                    "mine": mine,
+                    "since": since,
+                    "until": until,
+                    "time_zone": time_zone,
+                    "week_start": week_start,
+                    "kinds": kinds,
+                },
+                if_none_match=if_none_match,
+            ),
+        )
+
+    get = read
+    """Alias of `read`."""
+
+
+class AsyncReleaseNotesResource:
+    """The facts release notes are written from: a sprint's or a project period's completed work, what is not finished, what carried over."""
+
+    def __init__(self, client: AsyncCore) -> None:
+        self._client = client
+
+    @overload
+    async def read(
+        self,
+        org_id: str,
+        *,
+        sprint_id: str | None = None,
+        project_id: str | None = None,
+        since: str | None = None,
+        until: str | None = None,
+        time_zone: str | None = None,
+        week_start: str | None = None,
+        tag: str | None = None,
+        milestone_id: str | None = None,
+        group_by: str | None = None,
+        if_none_match: None = None,
+    ) -> models.ReleaseNotesOut: ...
+    @overload
+    async def read(
+        self,
+        org_id: str,
+        *,
+        sprint_id: str | None = None,
+        project_id: str | None = None,
+        since: str | None = None,
+        until: str | None = None,
+        time_zone: str | None = None,
+        week_start: str | None = None,
+        tag: str | None = None,
+        milestone_id: str | None = None,
+        group_by: str | None = None,
+        if_none_match: str,
+    ) -> models.ReleaseNotesOut | NotModifiedType: ...
+    async def read(
+        self,
+        org_id: str,
+        *,
+        sprint_id: str | None = None,
+        project_id: str | None = None,
+        since: str | None = None,
+        until: str | None = None,
+        time_zone: str | None = None,
+        week_start: str | None = None,
+        tag: str | None = None,
+        milestone_id: str | None = None,
+        group_by: str | None = None,
+        if_none_match: str | None = None,
+    ) -> models.ReleaseNotesOut | NotModifiedType:
+        """The facts release notes are written from (a sprint, or a project period).
+
+        `GET /v1/organizations/{org_id}/release-notes` · scope `tasks:read` · `if_none_match=<etag>` → `NotModified` when unchanged
+        """
+        return cast(
+            "models.ReleaseNotesOut | NotModifiedType",
+            await self._client._call(
+                _OPS["release-notes.read"],
+                path=(org_id,),
+                query={
+                    "sprint_id": sprint_id,
+                    "project_id": project_id,
+                    "since": since,
+                    "until": until,
+                    "time_zone": time_zone,
+                    "week_start": week_start,
+                    "tag": tag,
+                    "milestone_id": milestone_id,
+                    "group_by": group_by,
+                },
+                if_none_match=if_none_match,
+            ),
+        )
+
+    @overload
+    async def export(
+        self,
+        org_id: str,
+        *,
+        sprint_id: str | None = None,
+        project_id: str | None = None,
+        since: str | None = None,
+        until: str | None = None,
+        time_zone: str | None = None,
+        week_start: str | None = None,
+        tag: str | None = None,
+        milestone_id: str | None = None,
+        group_by: str | None = None,
+        if_none_match: None = None,
+    ) -> str: ...
+    @overload
+    async def export(
+        self,
+        org_id: str,
+        *,
+        sprint_id: str | None = None,
+        project_id: str | None = None,
+        since: str | None = None,
+        until: str | None = None,
+        time_zone: str | None = None,
+        week_start: str | None = None,
+        tag: str | None = None,
+        milestone_id: str | None = None,
+        group_by: str | None = None,
+        if_none_match: str,
+    ) -> str | NotModifiedType: ...
+    async def export(
+        self,
+        org_id: str,
+        *,
+        sprint_id: str | None = None,
+        project_id: str | None = None,
+        since: str | None = None,
+        until: str | None = None,
+        time_zone: str | None = None,
+        week_start: str | None = None,
+        tag: str | None = None,
+        milestone_id: str | None = None,
+        group_by: str | None = None,
+        if_none_match: str | None = None,
+    ) -> str | NotModifiedType:
+        """Export the release notes facts as CSV.
+
+        `GET /v1/organizations/{org_id}/release-notes.csv` · scope `tasks:read` · `if_none_match=<etag>` → `NotModified` when unchanged
+        """
+        return cast(
+            "str | NotModifiedType",
+            await self._client._call(
+                _OPS["release-notes.export"],
+                path=(org_id,),
+                query={
+                    "sprint_id": sprint_id,
+                    "project_id": project_id,
+                    "since": since,
+                    "until": until,
+                    "time_zone": time_zone,
+                    "week_start": week_start,
+                    "tag": tag,
+                    "milestone_id": milestone_id,
+                    "group_by": group_by,
+                },
+                if_none_match=if_none_match,
+            ),
+        )
+
+    get = read
+    """Alias of `read`."""
+
+
+class AsyncSprintPlanResource:
+    """A proposal of what to put in a sprint: candidates in a stated order with reasons, a size range from the team's recent pace, what will not fit. Files nothing."""
+
+    def __init__(self, client: AsyncCore) -> None:
+        self._client = client
+
+    @overload
+    async def read(
+        self,
+        org_id: str,
+        *,
+        project_id: str,
+        sprint_id: str | None = None,
+        start_date: str | None = None,
+        weeks: int | None = None,
+        if_none_match: None = None,
+    ) -> models.SprintPlanOut: ...
+    @overload
+    async def read(
+        self,
+        org_id: str,
+        *,
+        project_id: str,
+        sprint_id: str | None = None,
+        start_date: str | None = None,
+        weeks: int | None = None,
+        if_none_match: str,
+    ) -> models.SprintPlanOut | NotModifiedType: ...
+    async def read(
+        self,
+        org_id: str,
+        *,
+        project_id: str,
+        sprint_id: str | None = None,
+        start_date: str | None = None,
+        weeks: int | None = None,
+        if_none_match: str | None = None,
+    ) -> models.SprintPlanOut | NotModifiedType:
+        """A proposal of what to put in a sprint (read-only).
+
+        `GET /v1/organizations/{org_id}/sprint-plan` · scope `tasks:read` · `if_none_match=<etag>` → `NotModified` when unchanged
+        """
+        return cast(
+            "models.SprintPlanOut | NotModifiedType",
+            await self._client._call(
+                _OPS["sprint-plan.read"],
+                path=(org_id,),
+                query={"project_id": project_id, "sprint_id": sprint_id, "start_date": start_date, "weeks": weeks},
+                if_none_match=if_none_match,
+            ),
+        )
+
+    @overload
+    async def export(
+        self,
+        org_id: str,
+        *,
+        project_id: str,
+        sprint_id: str | None = None,
+        start_date: str | None = None,
+        weeks: int | None = None,
+        if_none_match: None = None,
+    ) -> str: ...
+    @overload
+    async def export(
+        self,
+        org_id: str,
+        *,
+        project_id: str,
+        sprint_id: str | None = None,
+        start_date: str | None = None,
+        weeks: int | None = None,
+        if_none_match: str,
+    ) -> str | NotModifiedType: ...
+    async def export(
+        self,
+        org_id: str,
+        *,
+        project_id: str,
+        sprint_id: str | None = None,
+        start_date: str | None = None,
+        weeks: int | None = None,
+        if_none_match: str | None = None,
+    ) -> str | NotModifiedType:
+        """Export a sprint plan proposal as CSV.
+
+        `GET /v1/organizations/{org_id}/sprint-plan.csv` · scope `tasks:read` · `if_none_match=<etag>` → `NotModified` when unchanged
+        """
+        return cast(
+            "str | NotModifiedType",
+            await self._client._call(
+                _OPS["sprint-plan.export"],
+                path=(org_id,),
+                query={"project_id": project_id, "sprint_id": sprint_id, "start_date": start_date, "weeks": weeks},
+                if_none_match=if_none_match,
+            ),
+        )
+
+    get = read
+    """Alias of `read`."""
+
+
+class AsyncRisksResource:
+    """The milestones, goals and sprints likely to slip, worst first: a level from stated rules, the facts behind it, the tasks causing it."""
+
+    def __init__(self, client: AsyncCore) -> None:
+        self._client = client
+
+    @overload
+    async def read(
+        self, org_id: str, *, project_id: str | None = None, if_none_match: None = None
+    ) -> models.RisksOut: ...
+    @overload
+    async def read(
+        self, org_id: str, *, project_id: str | None = None, if_none_match: str
+    ) -> models.RisksOut | NotModifiedType: ...
+    async def read(
+        self, org_id: str, *, project_id: str | None = None, if_none_match: str | None = None
+    ) -> models.RisksOut | NotModifiedType:
+        """The milestones, goals and sprints likely to slip, worst first.
+
+        `GET /v1/organizations/{org_id}/risks` · scope `tasks:read` · `if_none_match=<etag>` → `NotModified` when unchanged
+        """
+        return cast(
+            "models.RisksOut | NotModifiedType",
+            await self._client._call(
+                _OPS["risks.read"], path=(org_id,), query={"project_id": project_id}, if_none_match=if_none_match
+            ),
+        )
+
+    @overload
+    async def export(self, org_id: str, *, project_id: str | None = None, if_none_match: None = None) -> str: ...
+    @overload
+    async def export(
+        self, org_id: str, *, project_id: str | None = None, if_none_match: str
+    ) -> str | NotModifiedType: ...
+    async def export(
+        self, org_id: str, *, project_id: str | None = None, if_none_match: str | None = None
+    ) -> str | NotModifiedType:
+        """Export the risk radar as CSV.
+
+        `GET /v1/organizations/{org_id}/risks.csv` · scope `tasks:read` · `if_none_match=<etag>` → `NotModified` when unchanged
+        """
+        return cast(
+            "str | NotModifiedType",
+            await self._client._call(
+                _OPS["risks.export"], path=(org_id,), query={"project_id": project_id}, if_none_match=if_none_match
+            ),
+        )
+
+    get = read
+    """Alias of `read`."""
+
+
 class AsyncGoalsResource:
     """Goals: named containers of a project's tasks."""
 
@@ -6407,11 +7860,13 @@ class AsyncAuditResource:
         *,
         org_id: str,
         cursor: str | None = None,
+        hide_routine: bool | None = None,
         resource_type: str | None = None,
         resource_id: str | None = None,
         project_id: str | None = None,
         action: str | None = None,
         actor: str | None = None,
+        category: str | None = None,
         from_: str | None = None,
         to: str | None = None,
         limit: int | None = None,
@@ -6426,12 +7881,14 @@ class AsyncAuditResource:
                 _OPS["audit.list"],
                 query={
                     "cursor": cursor,
+                    "hide_routine": hide_routine,
                     "org_id": org_id,
                     "resource_type": resource_type,
                     "resource_id": resource_id,
                     "project_id": project_id,
                     "action": action,
                     "actor": actor,
+                    "category": category,
                     "from": from_,
                     "to": to,
                     "limit": limit,
@@ -6449,6 +7906,7 @@ class AsyncAuditResource:
         project_id: str | None = None,
         action: str | None = None,
         actor: str | None = None,
+        category: str | None = None,
         from_: str | None = None,
         to: str | None = None,
         limit: int | None = None,
@@ -6464,6 +7922,7 @@ class AsyncAuditResource:
         project_id: str | None = None,
         action: str | None = None,
         actor: str | None = None,
+        category: str | None = None,
         from_: str | None = None,
         to: str | None = None,
         limit: int | None = None,
@@ -6478,6 +7937,7 @@ class AsyncAuditResource:
         project_id: str | None = None,
         action: str | None = None,
         actor: str | None = None,
+        category: str | None = None,
         from_: str | None = None,
         to: str | None = None,
         limit: int | None = None,
@@ -6498,6 +7958,7 @@ class AsyncAuditResource:
                     "project_id": project_id,
                     "action": action,
                     "actor": actor,
+                    "category": category,
                     "from": from_,
                     "to": to,
                     "limit": limit,
@@ -6516,6 +7977,7 @@ class AsyncAuditResource:
         project_id: str | None = None,
         action: str | None = None,
         actor: str | None = None,
+        category: str | None = None,
         from_: str | None = None,
         to: str | None = None,
         limit: int | None = None,
@@ -6531,6 +7993,7 @@ class AsyncAuditResource:
         project_id: str | None = None,
         action: str | None = None,
         actor: str | None = None,
+        category: str | None = None,
         from_: str | None = None,
         to: str | None = None,
         limit: int | None = None,
@@ -6545,6 +8008,7 @@ class AsyncAuditResource:
         project_id: str | None = None,
         action: str | None = None,
         actor: str | None = None,
+        category: str | None = None,
         from_: str | None = None,
         to: str | None = None,
         limit: int | None = None,
@@ -6565,8 +8029,88 @@ class AsyncAuditResource:
                     "project_id": project_id,
                     "action": action,
                     "actor": actor,
+                    "category": category,
                     "from": from_,
                     "to": to,
+                    "limit": limit,
+                },
+                if_none_match=if_none_match,
+            ),
+        )
+
+    @overload
+    async def search(
+        self,
+        *,
+        org_id: str,
+        since: str | None = None,
+        until: str | None = None,
+        time_zone: str | None = None,
+        week_start: str | None = None,
+        category: str | None = None,
+        action: str | None = None,
+        actor: str | None = None,
+        resource_type: str | None = None,
+        resource_id: str | None = None,
+        project_id: str | None = None,
+        limit: int | None = None,
+        if_none_match: None = None,
+    ) -> models.AuditSearch: ...
+    @overload
+    async def search(
+        self,
+        *,
+        org_id: str,
+        since: str | None = None,
+        until: str | None = None,
+        time_zone: str | None = None,
+        week_start: str | None = None,
+        category: str | None = None,
+        action: str | None = None,
+        actor: str | None = None,
+        resource_type: str | None = None,
+        resource_id: str | None = None,
+        project_id: str | None = None,
+        limit: int | None = None,
+        if_none_match: str,
+    ) -> models.AuditSearch | NotModifiedType: ...
+    async def search(
+        self,
+        *,
+        org_id: str,
+        since: str | None = None,
+        until: str | None = None,
+        time_zone: str | None = None,
+        week_start: str | None = None,
+        category: str | None = None,
+        action: str | None = None,
+        actor: str | None = None,
+        resource_type: str | None = None,
+        resource_id: str | None = None,
+        project_id: str | None = None,
+        limit: int | None = None,
+        if_none_match: str | None = None,
+    ) -> models.AuditSearch | NotModifiedType:
+        """Search the audit log for evidence: counts, then readable events (owner / admin; M5).
+
+        `GET /v1/audit/search` · scope `admin` · `if_none_match=<etag>` → `NotModified` when unchanged
+        """
+        return cast(
+            "models.AuditSearch | NotModifiedType",
+            await self._client._call(
+                _OPS["audit.search"],
+                query={
+                    "org_id": org_id,
+                    "since": since,
+                    "until": until,
+                    "time_zone": time_zone,
+                    "week_start": week_start,
+                    "category": category,
+                    "action": action,
+                    "actor": actor,
+                    "resource_type": resource_type,
+                    "resource_id": resource_id,
+                    "project_id": project_id,
                     "limit": limit,
                 },
                 if_none_match=if_none_match,
@@ -6802,6 +8346,10 @@ class SyncResources:
     sprints: SprintsResource
     availability: AvailabilityResource
     workload: WorkloadResource
+    changes: ChangesResource
+    release_notes: ReleaseNotesResource
+    sprint_plan: SprintPlanResource
+    risks: RisksResource
     goals: GoalsResource
     milestones: MilestonesResource
     me: MeResource
@@ -6838,6 +8386,10 @@ class SyncResources:
         self.sprints = SprintsResource(core)
         self.availability = AvailabilityResource(core)
         self.workload = WorkloadResource(core)
+        self.changes = ChangesResource(core)
+        self.release_notes = ReleaseNotesResource(core)
+        self.sprint_plan = SprintPlanResource(core)
+        self.risks = RisksResource(core)
         self.goals = GoalsResource(core)
         self.milestones = MilestonesResource(core)
         self.me = MeResource(core)
@@ -6877,6 +8429,10 @@ class AsyncResources:
     sprints: AsyncSprintsResource
     availability: AsyncAvailabilityResource
     workload: AsyncWorkloadResource
+    changes: AsyncChangesResource
+    release_notes: AsyncReleaseNotesResource
+    sprint_plan: AsyncSprintPlanResource
+    risks: AsyncRisksResource
     goals: AsyncGoalsResource
     milestones: AsyncMilestonesResource
     me: AsyncMeResource
@@ -6913,6 +8469,10 @@ class AsyncResources:
         self.sprints = AsyncSprintsResource(core)
         self.availability = AsyncAvailabilityResource(core)
         self.workload = AsyncWorkloadResource(core)
+        self.changes = AsyncChangesResource(core)
+        self.release_notes = AsyncReleaseNotesResource(core)
+        self.sprint_plan = AsyncSprintPlanResource(core)
+        self.risks = AsyncRisksResource(core)
         self.goals = AsyncGoalsResource(core)
         self.milestones = AsyncMilestonesResource(core)
         self.me = AsyncMeResource(core)
@@ -7066,6 +8626,14 @@ RESOURCE_METHODS: dict[str, tuple[str, str]] = {
     "availability.delete": ("availability", "delete"),
     "availability.mark_mine": ("availability", "mark_mine"),
     "workload.read": ("workload", "read"),
+    "changes.read": ("changes", "read"),
+    "changes.export": ("changes", "export"),
+    "release-notes.read": ("release_notes", "read"),
+    "release-notes.export": ("release_notes", "export"),
+    "sprint-plan.read": ("sprint_plan", "read"),
+    "sprint-plan.export": ("sprint_plan", "export"),
+    "risks.read": ("risks", "read"),
+    "risks.export": ("risks", "export"),
     "goals.org": ("goals", "org"),
     "goals.list": ("goals", "list"),
     "goals.create": ("goals", "create"),
@@ -7077,6 +8645,13 @@ RESOURCE_METHODS: dict[str, tuple[str, str]] = {
     "goals.move": ("goals", "move"),
     "goals.file_tasks": ("goals", "file_tasks"),
     "goals.unfile_task": ("goals", "unfile_task"),
+    "projects.progress_breakdown": ("projects", "progress_breakdown"),
+    "projects.export_progress_groups": ("projects", "export_progress_groups"),
+    "projects.export_progress_tasks": ("projects", "export_progress_tasks"),
+    "projects.record_progress_export": ("projects", "record_progress_export"),
+    "projects.get_progress_settings": ("projects", "get_progress_settings"),
+    "projects.set_progress_settings": ("projects", "set_progress_settings"),
+    "projects.list_tags": ("projects", "list_tags"),
     "milestones.list_org": ("milestones", "list_org"),
     "milestones.list": ("milestones", "list"),
     "milestones.create": ("milestones", "create"),
@@ -7092,6 +8667,7 @@ RESOURCE_METHODS: dict[str, tuple[str, str]] = {
     "audit.list": ("audit", "list"),
     "audit.export": ("audit", "export"),
     "audit.export_json": ("audit", "export_json"),
+    "audit.search": ("audit", "search"),
     "views.list": ("views", "list"),
     "views.create": ("views", "create"),
     "views.read": ("views", "read"),

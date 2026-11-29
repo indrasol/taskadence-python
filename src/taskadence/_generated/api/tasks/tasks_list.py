@@ -46,6 +46,7 @@ def _get_kwargs(
     filterhas_subtasks: None | str | Unset = UNSET,
     filterblocks: None | str | Unset = UNSET,
     filtercreated_by: list[str] | None | Unset = UNSET,
+    filterprogress: None | str | Unset = UNSET,
     subtasks: None | str | Unset = UNSET,
     include: None | str | Unset = UNSET,
     search: None | str | Unset = UNSET,
@@ -261,6 +262,13 @@ def _get_kwargs(
         json_filtercreated_by = filtercreated_by
     params["filter[created_by]"] = json_filtercreated_by
 
+    json_filterprogress: None | str | Unset
+    if isinstance(filterprogress, Unset):
+        json_filterprogress = UNSET
+    else:
+        json_filterprogress = filterprogress
+    params["filter[progress]"] = json_filterprogress
+
     json_subtasks: None | str | Unset
     if isinstance(subtasks, Unset):
         json_subtasks = UNSET
@@ -415,6 +423,7 @@ def sync_detailed(
     filterhas_subtasks: None | str | Unset = UNSET,
     filterblocks: None | str | Unset = UNSET,
     filtercreated_by: list[str] | None | Unset = UNSET,
+    filterprogress: None | str | Unset = UNSET,
     subtasks: None | str | Unset = UNSET,
     include: None | str | Unset = UNSET,
     search: None | str | Unset = UNSET,
@@ -487,10 +496,12 @@ def sync_detailed(
             caller belongs to. Default: False.
         filterstatus (list[str] | None | Unset): Task status(es), comma-separated or repeated.
         filterpriority (list[str] | None | Unset): Priority(ies), comma-separated or repeated.
-        filterassignee (list[str] | None | Unset): Usernames, or `me` for the caller.
+        filterassignee (list[str] | None | Unset): Usernames, or `me` for the caller; `__none__`
+            for no assignee (mixable).
         filterproject (list[str] | None | Unset): Project ids, or `__unfiled__` for tasks without
             a project (mixable).
-        filtertags (list[str] | None | Unset): Tasks carrying any of these tags.
+        filtertags (list[str] | None | Unset): Tasks carrying any of these tags (exact tag, not a
+            text search); `__none__` for tasks with no tag (mixable).
         filterdue_after (None | str | Unset): YYYY-MM-DD, inclusive.
         filterdue_before (None | str | Unset): YYYY-MM-DD, inclusive.
         filtercreated_after (None | str | Unset): YYYY-MM-DD, inclusive.
@@ -516,9 +527,13 @@ def sync_detailed(
             `false` → has none.
         filterblocks (None | str | Unset): N.1: `true` → blocks a live task (`blocks_count > 0`);
             `false` → blocks none.
-        filtercreated_by (list[str] | None | Unset): Who made the task (one OR): `people`,
-            `agents`, a person (user id, username or `me`) or an agent key from `GET
+        filtercreated_by (list[str] | None | Unset): Who made the task (one OR): `people` (made by
+            hand), `agents`, a person (user id, username or `me`: every task they created, by hand or
+            through an agent; `filter[created_via]` tells them apart) or an agent key from `GET
             /v1/tasks/agents`.
+        filterprogress (None | str | Unset): M1: `<group_by>:<key>`, the tasks one group of the
+            project's progress breakdown counts. Needs `project_id`; implies `subtasks=flat`; at most
+            500 tasks.
         subtasks (None | str | Unset): How subtasks show: `hidden` (default, top-level tasks
             only), `flat` (subtasks are rows of their own) or `nested` (each parent followed by its
             subtasks). Unknown value → 400. See the list grammar.
@@ -573,6 +588,7 @@ def sync_detailed(
         filterhas_subtasks=filterhas_subtasks,
         filterblocks=filterblocks,
         filtercreated_by=filtercreated_by,
+        filterprogress=filterprogress,
         subtasks=subtasks,
         include=include,
         search=search,
@@ -620,6 +636,7 @@ def sync(
     filterhas_subtasks: None | str | Unset = UNSET,
     filterblocks: None | str | Unset = UNSET,
     filtercreated_by: list[str] | None | Unset = UNSET,
+    filterprogress: None | str | Unset = UNSET,
     subtasks: None | str | Unset = UNSET,
     include: None | str | Unset = UNSET,
     search: None | str | Unset = UNSET,
@@ -692,10 +709,12 @@ def sync(
             caller belongs to. Default: False.
         filterstatus (list[str] | None | Unset): Task status(es), comma-separated or repeated.
         filterpriority (list[str] | None | Unset): Priority(ies), comma-separated or repeated.
-        filterassignee (list[str] | None | Unset): Usernames, or `me` for the caller.
+        filterassignee (list[str] | None | Unset): Usernames, or `me` for the caller; `__none__`
+            for no assignee (mixable).
         filterproject (list[str] | None | Unset): Project ids, or `__unfiled__` for tasks without
             a project (mixable).
-        filtertags (list[str] | None | Unset): Tasks carrying any of these tags.
+        filtertags (list[str] | None | Unset): Tasks carrying any of these tags (exact tag, not a
+            text search); `__none__` for tasks with no tag (mixable).
         filterdue_after (None | str | Unset): YYYY-MM-DD, inclusive.
         filterdue_before (None | str | Unset): YYYY-MM-DD, inclusive.
         filtercreated_after (None | str | Unset): YYYY-MM-DD, inclusive.
@@ -721,9 +740,13 @@ def sync(
             `false` → has none.
         filterblocks (None | str | Unset): N.1: `true` → blocks a live task (`blocks_count > 0`);
             `false` → blocks none.
-        filtercreated_by (list[str] | None | Unset): Who made the task (one OR): `people`,
-            `agents`, a person (user id, username or `me`) or an agent key from `GET
+        filtercreated_by (list[str] | None | Unset): Who made the task (one OR): `people` (made by
+            hand), `agents`, a person (user id, username or `me`: every task they created, by hand or
+            through an agent; `filter[created_via]` tells them apart) or an agent key from `GET
             /v1/tasks/agents`.
+        filterprogress (None | str | Unset): M1: `<group_by>:<key>`, the tasks one group of the
+            project's progress breakdown counts. Needs `project_id`; implies `subtasks=flat`; at most
+            500 tasks.
         subtasks (None | str | Unset): How subtasks show: `hidden` (default, top-level tasks
             only), `flat` (subtasks are rows of their own) or `nested` (each parent followed by its
             subtasks). Unknown value → 400. See the list grammar.
@@ -779,6 +802,7 @@ def sync(
         filterhas_subtasks=filterhas_subtasks,
         filterblocks=filterblocks,
         filtercreated_by=filtercreated_by,
+        filterprogress=filterprogress,
         subtasks=subtasks,
         include=include,
         search=search,
@@ -820,6 +844,7 @@ async def asyncio_detailed(
     filterhas_subtasks: None | str | Unset = UNSET,
     filterblocks: None | str | Unset = UNSET,
     filtercreated_by: list[str] | None | Unset = UNSET,
+    filterprogress: None | str | Unset = UNSET,
     subtasks: None | str | Unset = UNSET,
     include: None | str | Unset = UNSET,
     search: None | str | Unset = UNSET,
@@ -892,10 +917,12 @@ async def asyncio_detailed(
             caller belongs to. Default: False.
         filterstatus (list[str] | None | Unset): Task status(es), comma-separated or repeated.
         filterpriority (list[str] | None | Unset): Priority(ies), comma-separated or repeated.
-        filterassignee (list[str] | None | Unset): Usernames, or `me` for the caller.
+        filterassignee (list[str] | None | Unset): Usernames, or `me` for the caller; `__none__`
+            for no assignee (mixable).
         filterproject (list[str] | None | Unset): Project ids, or `__unfiled__` for tasks without
             a project (mixable).
-        filtertags (list[str] | None | Unset): Tasks carrying any of these tags.
+        filtertags (list[str] | None | Unset): Tasks carrying any of these tags (exact tag, not a
+            text search); `__none__` for tasks with no tag (mixable).
         filterdue_after (None | str | Unset): YYYY-MM-DD, inclusive.
         filterdue_before (None | str | Unset): YYYY-MM-DD, inclusive.
         filtercreated_after (None | str | Unset): YYYY-MM-DD, inclusive.
@@ -921,9 +948,13 @@ async def asyncio_detailed(
             `false` → has none.
         filterblocks (None | str | Unset): N.1: `true` → blocks a live task (`blocks_count > 0`);
             `false` → blocks none.
-        filtercreated_by (list[str] | None | Unset): Who made the task (one OR): `people`,
-            `agents`, a person (user id, username or `me`) or an agent key from `GET
+        filtercreated_by (list[str] | None | Unset): Who made the task (one OR): `people` (made by
+            hand), `agents`, a person (user id, username or `me`: every task they created, by hand or
+            through an agent; `filter[created_via]` tells them apart) or an agent key from `GET
             /v1/tasks/agents`.
+        filterprogress (None | str | Unset): M1: `<group_by>:<key>`, the tasks one group of the
+            project's progress breakdown counts. Needs `project_id`; implies `subtasks=flat`; at most
+            500 tasks.
         subtasks (None | str | Unset): How subtasks show: `hidden` (default, top-level tasks
             only), `flat` (subtasks are rows of their own) or `nested` (each parent followed by its
             subtasks). Unknown value → 400. See the list grammar.
@@ -978,6 +1009,7 @@ async def asyncio_detailed(
         filterhas_subtasks=filterhas_subtasks,
         filterblocks=filterblocks,
         filtercreated_by=filtercreated_by,
+        filterprogress=filterprogress,
         subtasks=subtasks,
         include=include,
         search=search,
@@ -1023,6 +1055,7 @@ async def asyncio(
     filterhas_subtasks: None | str | Unset = UNSET,
     filterblocks: None | str | Unset = UNSET,
     filtercreated_by: list[str] | None | Unset = UNSET,
+    filterprogress: None | str | Unset = UNSET,
     subtasks: None | str | Unset = UNSET,
     include: None | str | Unset = UNSET,
     search: None | str | Unset = UNSET,
@@ -1095,10 +1128,12 @@ async def asyncio(
             caller belongs to. Default: False.
         filterstatus (list[str] | None | Unset): Task status(es), comma-separated or repeated.
         filterpriority (list[str] | None | Unset): Priority(ies), comma-separated or repeated.
-        filterassignee (list[str] | None | Unset): Usernames, or `me` for the caller.
+        filterassignee (list[str] | None | Unset): Usernames, or `me` for the caller; `__none__`
+            for no assignee (mixable).
         filterproject (list[str] | None | Unset): Project ids, or `__unfiled__` for tasks without
             a project (mixable).
-        filtertags (list[str] | None | Unset): Tasks carrying any of these tags.
+        filtertags (list[str] | None | Unset): Tasks carrying any of these tags (exact tag, not a
+            text search); `__none__` for tasks with no tag (mixable).
         filterdue_after (None | str | Unset): YYYY-MM-DD, inclusive.
         filterdue_before (None | str | Unset): YYYY-MM-DD, inclusive.
         filtercreated_after (None | str | Unset): YYYY-MM-DD, inclusive.
@@ -1124,9 +1159,13 @@ async def asyncio(
             `false` → has none.
         filterblocks (None | str | Unset): N.1: `true` → blocks a live task (`blocks_count > 0`);
             `false` → blocks none.
-        filtercreated_by (list[str] | None | Unset): Who made the task (one OR): `people`,
-            `agents`, a person (user id, username or `me`) or an agent key from `GET
+        filtercreated_by (list[str] | None | Unset): Who made the task (one OR): `people` (made by
+            hand), `agents`, a person (user id, username or `me`: every task they created, by hand or
+            through an agent; `filter[created_via]` tells them apart) or an agent key from `GET
             /v1/tasks/agents`.
+        filterprogress (None | str | Unset): M1: `<group_by>:<key>`, the tasks one group of the
+            project's progress breakdown counts. Needs `project_id`; implies `subtasks=flat`; at most
+            500 tasks.
         subtasks (None | str | Unset): How subtasks show: `hidden` (default, top-level tasks
             only), `flat` (subtasks are rows of their own) or `nested` (each parent followed by its
             subtasks). Unknown value → 400. See the list grammar.
@@ -1183,6 +1222,7 @@ async def asyncio(
             filterhas_subtasks=filterhas_subtasks,
             filterblocks=filterblocks,
             filtercreated_by=filtercreated_by,
+            filterprogress=filterprogress,
             subtasks=subtasks,
             include=include,
             search=search,

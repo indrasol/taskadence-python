@@ -10,12 +10,14 @@ from .access_batch_item import AccessBatchItem
 from .access_batch_item_result import AccessBatchItemResult
 from .access_connection_out import AccessConnectionOut
 from .access_connection_out_status import AccessConnectionOutStatus
+from .access_fact import AccessFact
 from .access_grant import AccessGrant
 from .access_grant_out import AccessGrantOut
 from .access_request_create import AccessRequestCreate
 from .access_request_list import AccessRequestList
 from .access_request_list_counts import AccessRequestListCounts
 from .access_request_out import AccessRequestOut
+from .access_request_review import AccessRequestReview
 from .access_resource import AccessResource
 from .access_resource_list import AccessResourceList
 from .access_review import AccessReview
@@ -31,11 +33,18 @@ from .access_type_data import AccessTypeData
 from .acknowledgement import Acknowledgement
 from .agent_task_review_effective_enum import AgentTaskReviewEffectiveEnum
 from .agent_task_review_enum import AgentTaskReviewEnum
+from .audit_event import AuditEvent
 from .audit_export_row import AuditExportRow
 from .audit_export_row_after_type_0 import AuditExportRowAfterType0
 from .audit_export_row_before_type_0 import AuditExportRowBeforeType0
 from .audit_page import AuditPage
 from .audit_page_data_item import AuditPageDataItem
+from .audit_search import AuditSearch
+from .audit_search_counts import AuditSearchCounts
+from .audit_search_days_item import AuditSearchDaysItem
+from .audit_search_export import AuditSearchExport
+from .audit_search_filters import AuditSearchFilters
+from .audit_search_period import AuditSearchPeriod
 from .authorization_server_metadata import AuthorizationServerMetadata
 from .availability_create import AvailabilityCreate
 from .availability_deleted import AvailabilityDeleted
@@ -45,6 +54,20 @@ from .availability_range import AvailabilityRange
 from .availability_update import AvailabilityUpdate
 from .body_upload_attachment_v1_task_attachments_post import BodyUploadAttachmentV1TaskAttachmentsPost
 from .body_upload_resource_v1_project_resources_upload_post import BodyUploadResourceV1ProjectResourcesUploadPost
+from .breakdown_blocker import BreakdownBlocker
+from .breakdown_figures import BreakdownFigures
+from .breakdown_group import BreakdownGroup
+from .breakdown_group_ref import BreakdownGroupRef
+from .change_churn import ChangeChurn
+from .change_churn_by_field import ChangeChurnByField
+from .change_line import ChangeLine
+from .change_period import ChangePeriod
+from .change_row import ChangeRow
+from .change_row_parent_type_0 import ChangeRowParentType0
+from .change_scope import ChangeScope
+from .change_section import ChangeSection
+from .changes_out import ChangesOut
+from .changes_out_counts import ChangesOutCounts
 from .client_registration_response import ClientRegistrationResponse
 from .comment_attachment import CommentAttachment
 from .comment_reaction import CommentReaction
@@ -158,6 +181,9 @@ from .organization_member_update import OrganizationMemberUpdate
 from .organization_settings_out import OrganizationSettingsOut
 from .organization_settings_update import OrganizationSettingsUpdate
 from .organization_settings_update_idle_timeout_minutes_type_0 import OrganizationSettingsUpdateIdleTimeoutMinutesType0
+from .pace import Pace
+from .pace_per_week import PacePerWeek
+from .pace_weeks_item import PaceWeeksItem
 from .page_connected_app import PageConnectedApp
 from .page_delivery_out import PageDeliveryOut
 from .page_designation import PageDesignation
@@ -184,6 +210,10 @@ from .pin_order import PinOrder
 from .pin_out import PinOut
 from .pin_ref import PinRef
 from .pin_type_enum import PinTypeEnum
+from .plan_row import PlanRow
+from .plan_row_reasons_item import PlanRowReasonsItem
+from .plan_sprint import PlanSprint
+from .plan_sprint_ending_type_0 import PlanSprintEndingType0
 from .priority_enum import PriorityEnum
 from .problem import Problem
 from .problem_errors_item import ProblemErrorsItem
@@ -191,6 +221,22 @@ from .problem_mfa import ProblemMfa
 from .problem_mfa_reason import ProblemMfaReason
 from .problem_mfa_required_for import ProblemMfaRequiredFor
 from .problem_type import ProblemType
+from .progress_breakdown_out import ProgressBreakdownOut
+from .progress_breakdown_out_settings_source import ProgressBreakdownOutSettingsSource
+from .progress_export_in import ProgressExportIn
+from .progress_export_in_format import ProgressExportInFormat
+from .progress_export_in_group_by import ProgressExportInGroupBy
+from .progress_export_receipt import ProgressExportReceipt
+from .progress_export_receipt_settings_source import ProgressExportReceiptSettingsSource
+from .progress_left_out import ProgressLeftOut
+from .progress_left_out_out import ProgressLeftOutOut
+from .progress_left_out_statuses_item import ProgressLeftOutStatusesItem
+from .progress_scope import ProgressScope
+from .progress_scope_out import ProgressScopeOut
+from .progress_scope_priorities_item import ProgressScopePrioritiesItem
+from .progress_settings_in import ProgressSettingsIn
+from .progress_settings_out import ProgressSettingsOut
+from .progress_settings_used import ProgressSettingsUsed
 from .project_card import ProjectCard
 from .project_card_metadata_type_0 import ProjectCardMetadataType0
 from .project_card_my_role_type_0 import ProjectCardMyRoleType0
@@ -223,6 +269,8 @@ from .project_resource_update import ProjectResourceUpdate
 from .project_role_enum import ProjectRoleEnum
 from .project_stats_in_db import ProjectStatsInDB
 from .project_status_enum import ProjectStatusEnum
+from .project_tag import ProjectTag
+from .project_tags_out import ProjectTagsOut
 from .project_update import ProjectUpdate
 from .project_update_metadata_type_0 import ProjectUpdateMetadataType0
 from .project_visibility_enum import ProjectVisibilityEnum
@@ -233,7 +281,13 @@ from .reaction_person import ReactionPerson
 from .registration_error_body import RegistrationErrorBody
 from .registration_error_body_error import RegistrationErrorBodyError
 from .release import Release
+from .release_filters import ReleaseFilters
+from .release_group import ReleaseGroup
+from .release_item import ReleaseItem
+from .release_item_subtasks_item import ReleaseItemSubtasksItem
 from .release_note_item import ReleaseNoteItem
+from .release_notes_out import ReleaseNotesOut
+from .release_notes_out_not_finished_item import ReleaseNotesOutNotFinishedItem
 from .release_summary import ReleaseSummary
 from .release_type import ReleaseType
 from .reply_create import ReplyCreate
@@ -242,6 +296,15 @@ from .review_meta import ReviewMeta
 from .review_project import ReviewProject
 from .review_summary import ReviewSummary
 from .review_token import ReviewToken
+from .risk_item import RiskItem
+from .risk_item_causes_item import RiskItemCausesItem
+from .risk_item_forecast_type_0 import RiskItemForecastType0
+from .risk_item_help_item import RiskItemHelpItem
+from .risk_item_signals_item import RiskItemSignalsItem
+from .risks_out import RisksOut
+from .risks_out_counts import RisksOutCounts
+from .risks_out_rules_item import RisksOutRulesItem
+from .risks_out_scope import RisksOutScope
 from .service_account_create import ServiceAccountCreate
 from .service_account_out import ServiceAccountOut
 from .service_account_update import ServiceAccountUpdate
@@ -249,6 +312,13 @@ from .sprint_create import SprintCreate
 from .sprint_deleted import SprintDeleted
 from .sprint_list_page import SprintListPage
 from .sprint_out import SprintOut
+from .sprint_plan_out import SprintPlanOut
+from .sprint_plan_out_cycle_time import SprintPlanOutCycleTime
+from .sprint_plan_out_people_item import SprintPlanOutPeopleItem
+from .sprint_plan_out_project import SprintPlanOutProject
+from .sprint_plan_out_record import SprintPlanOutRecord
+from .sprint_plan_out_size_type_0 import SprintPlanOutSizeType0
+from .sprint_plan_out_write import SprintPlanOutWrite
 from .sprint_update import SprintUpdate
 from .storage_billing_owner import StorageBillingOwner
 from .storage_breakdown import StorageBreakdown
@@ -383,12 +453,14 @@ __all__ = (
     "AccessBatchItemResult",
     "AccessConnectionOut",
     "AccessConnectionOutStatus",
+    "AccessFact",
     "AccessGrant",
     "AccessGrantOut",
     "AccessRequestCreate",
     "AccessRequestList",
     "AccessRequestListCounts",
     "AccessRequestOut",
+    "AccessRequestReview",
     "AccessResource",
     "AccessResourceList",
     "AccessReview",
@@ -404,11 +476,18 @@ __all__ = (
     "Acknowledgement",
     "AgentTaskReviewEffectiveEnum",
     "AgentTaskReviewEnum",
+    "AuditEvent",
     "AuditExportRow",
     "AuditExportRowAfterType0",
     "AuditExportRowBeforeType0",
     "AuditPage",
     "AuditPageDataItem",
+    "AuditSearch",
+    "AuditSearchCounts",
+    "AuditSearchDaysItem",
+    "AuditSearchExport",
+    "AuditSearchFilters",
+    "AuditSearchPeriod",
     "AuthorizationServerMetadata",
     "AvailabilityCreate",
     "AvailabilityDeleted",
@@ -418,6 +497,20 @@ __all__ = (
     "AvailabilityUpdate",
     "BodyUploadAttachmentV1TaskAttachmentsPost",
     "BodyUploadResourceV1ProjectResourcesUploadPost",
+    "BreakdownBlocker",
+    "BreakdownFigures",
+    "BreakdownGroup",
+    "BreakdownGroupRef",
+    "ChangeChurn",
+    "ChangeChurnByField",
+    "ChangeLine",
+    "ChangePeriod",
+    "ChangeRow",
+    "ChangeRowParentType0",
+    "ChangeScope",
+    "ChangeSection",
+    "ChangesOut",
+    "ChangesOutCounts",
     "ClientRegistrationResponse",
     "CommentAttachment",
     "CommentReaction",
@@ -531,6 +624,9 @@ __all__ = (
     "OrgGoalsOut",
     "OrgJoinModeEnum",
     "OrgMilestonesOut",
+    "Pace",
+    "PacePerWeek",
+    "PaceWeeksItem",
     "PageConnectedApp",
     "PageDeliveryOut",
     "PageDesignation",
@@ -557,6 +653,10 @@ __all__ = (
     "PinOut",
     "PinRef",
     "PinTypeEnum",
+    "PlanRow",
+    "PlanRowReasonsItem",
+    "PlanSprint",
+    "PlanSprintEndingType0",
     "PriorityEnum",
     "Problem",
     "ProblemErrorsItem",
@@ -564,6 +664,22 @@ __all__ = (
     "ProblemMfaReason",
     "ProblemMfaRequiredFor",
     "ProblemType",
+    "ProgressBreakdownOut",
+    "ProgressBreakdownOutSettingsSource",
+    "ProgressExportIn",
+    "ProgressExportInFormat",
+    "ProgressExportInGroupBy",
+    "ProgressExportReceipt",
+    "ProgressExportReceiptSettingsSource",
+    "ProgressLeftOut",
+    "ProgressLeftOutOut",
+    "ProgressLeftOutStatusesItem",
+    "ProgressScope",
+    "ProgressScopeOut",
+    "ProgressScopePrioritiesItem",
+    "ProgressSettingsIn",
+    "ProgressSettingsOut",
+    "ProgressSettingsUsed",
     "ProjectCard",
     "ProjectCardMetadataType0",
     "ProjectCardMyRoleType0",
@@ -598,6 +714,8 @@ __all__ = (
     "ProjectsReordered",
     "ProjectStatsInDB",
     "ProjectStatusEnum",
+    "ProjectTag",
+    "ProjectTagsOut",
     "ProjectUpdate",
     "ProjectUpdateMetadataType0",
     "ProjectVisibilityEnum",
@@ -606,7 +724,13 @@ __all__ = (
     "RegistrationErrorBody",
     "RegistrationErrorBodyError",
     "Release",
+    "ReleaseFilters",
+    "ReleaseGroup",
+    "ReleaseItem",
+    "ReleaseItemSubtasksItem",
     "ReleaseNoteItem",
+    "ReleaseNotesOut",
+    "ReleaseNotesOutNotFinishedItem",
     "ReleaseSummary",
     "ReleaseType",
     "ReplyCreate",
@@ -615,6 +739,15 @@ __all__ = (
     "ReviewProject",
     "ReviewSummary",
     "ReviewToken",
+    "RiskItem",
+    "RiskItemCausesItem",
+    "RiskItemForecastType0",
+    "RiskItemHelpItem",
+    "RiskItemSignalsItem",
+    "RisksOut",
+    "RisksOutCounts",
+    "RisksOutRulesItem",
+    "RisksOutScope",
     "ServiceAccountCreate",
     "ServiceAccountOut",
     "ServiceAccountUpdate",
@@ -622,6 +755,13 @@ __all__ = (
     "SprintDeleted",
     "SprintListPage",
     "SprintOut",
+    "SprintPlanOut",
+    "SprintPlanOutCycleTime",
+    "SprintPlanOutPeopleItem",
+    "SprintPlanOutProject",
+    "SprintPlanOutRecord",
+    "SprintPlanOutSizeType0",
+    "SprintPlanOutWrite",
     "SprintUpdate",
     "StorageBillingOwner",
     "StorageBreakdown",
