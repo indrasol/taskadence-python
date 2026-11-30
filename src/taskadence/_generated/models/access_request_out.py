@@ -18,6 +18,7 @@ import datetime
 from .._dt import parse_datetime
 
 if TYPE_CHECKING:
+    from ..models.access_request_review import AccessRequestReview
     from ..models.access_system_ref import AccessSystemRef
     from ..models.access_type_data import AccessTypeData
     from ..models.person_ref import PersonRef
@@ -45,6 +46,7 @@ class AccessRequestOut:
         approvers (list[PersonRef] | Unset):
         allowed_actions (list[AccessAction] | Unset): What the caller may do now
         can_decide (bool | Unset):  Default: False.
+        review (AccessRequestReview | None | Unset): M5: the facts for the person deciding (only when `can_decide`)
     """
 
     task_id: str
@@ -60,12 +62,14 @@ class AccessRequestOut:
     approvers: list[PersonRef] | Unset = UNSET
     allowed_actions: list[AccessAction] | Unset = UNSET
     can_decide: bool | Unset = False
+    review: AccessRequestReview | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
     # taskadence: the response's `ETag` (set by the facade on single reads / writes). Not a property of the resource: it is
     # never serialized by `to_dict` nor read by `from_dict`, and it does not take part in equality.
     etag: str | None = _attrs_field(default=None, init=False, repr=False, eq=False)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.access_request_review import AccessRequestReview  # noqa: PLC0415
         from ..models.access_system_ref import AccessSystemRef  # noqa: PLC0415
         from ..models.access_type_data import AccessTypeData  # noqa: PLC0415
         from ..models.person_ref import PersonRef  # noqa: PLC0415
@@ -140,6 +144,14 @@ class AccessRequestOut:
 
         can_decide = self.can_decide
 
+        review: dict[str, Any] | None | Unset
+        if isinstance(self.review, Unset):
+            review = UNSET
+        elif isinstance(self.review, AccessRequestReview):
+            review = self.review.to_dict()
+        else:
+            review = self.review
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -168,11 +180,14 @@ class AccessRequestOut:
             field_dict["allowed_actions"] = allowed_actions
         if can_decide is not UNSET:
             field_dict["can_decide"] = can_decide
+        if review is not UNSET:
+            field_dict["review"] = review
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.access_request_review import AccessRequestReview  # noqa: PLC0415
         from ..models.access_system_ref import AccessSystemRef  # noqa: PLC0415
         from ..models.access_type_data import AccessTypeData  # noqa: PLC0415
         from ..models.person_ref import PersonRef  # noqa: PLC0415
@@ -300,6 +315,23 @@ class AccessRequestOut:
 
         can_decide = d.pop("can_decide", UNSET)
 
+        def _parse_review(data: object) -> AccessRequestReview | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                review_type_0 = AccessRequestReview.from_dict(data)
+
+                return review_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(AccessRequestReview | None | Unset, data)
+
+        review = _parse_review(d.pop("review", UNSET))
+
         access_request_out = cls(
             task_id=task_id,
             org_id=org_id,
@@ -314,6 +346,7 @@ class AccessRequestOut:
             approvers=approvers,
             allowed_actions=allowed_actions,
             can_decide=can_decide,
+            review=review,
         )
 
         access_request_out.additional_properties = d

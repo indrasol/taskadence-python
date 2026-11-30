@@ -7,6 +7,40 @@ entries below were pre-releases with no compatibility promise.
 
 ## [Unreleased]
 
+## [3.1.0] - unreleased
+
+Re-generated from the API contract at `taskadence-api` `fa69d6b1` (branch `rithin/dev`, on top of production
+`301480e`); the API version is now `2026-11-29` (was `2026-11-06`), so every request sends
+`TasKadence-Version: 2026-11-29`. Everything is additive: no method, model, field, argument or exception is removed or
+renamed, and the new arguments are optional keywords. `taskadence-mcp` and `@taskadence/mcp` have no generated code
+and change only their shared version.
+
+### Added
+- **Progress breakdown:** `tm.projects.progress_breakdown(project_id, group_by=..., scope_priority=[...], scope_tag=[...],
+  left_out_status=[...], left_out_tag=[...])` (`ProgressBreakdownOut`, with `org_name`), its CSVs
+  `tm.projects.export_progress_groups` and `tm.projects.export_progress_tasks` (text), its settings
+  `tm.projects.get_progress_settings` / `tm.projects.set_progress_settings`, and `tm.projects.record_progress_export`
+  (records a PDF or PNG export).
+- `tm.projects.list_tags(project_id)`: the tags on a project's tasks, with how many carry each (`ProjectTagsOut`).
+- Per organization, each with an `export` twin that returns the CSV text: `tm.changes.read(org_id, since=...)` (what
+  changed over a period; `kinds=[...]`), `tm.release_notes.read`, `tm.risks.read` and `tm.sprint_plan.read` (a
+  read-only proposal).
+- `tm.audit.search(org_id=...)` (`AuditSearch`: counts, then readable events). `hide_routine=True` on
+  `tm.audit.list` leaves out the hourly `oauth_token.refreshed` renewals (exports always carry every row), and
+  `category=` on `tm.audit.list`, `tm.audit.export` and `tm.audit.export_json`.
+- `filter={"progress": "<group_by>:<key>"}` on `tm.tasks.list`: the tasks one breakdown group counts.
+- `review` on `AccessRequestOut` (`AccessRequestReview`: `waited_days`, `facts`, `approve_does`, `decline_does`), only
+  when `can_decide`.
+- Webhook events `project.progress_settings_changed`, `slack.connected`, `slack.connection_started`,
+  `slack.settings_changed`, `slack.disconnected`, `slack.uninstalled`, `msteams.connected`, `msteams.settings_changed`
+  and `msteams.disconnected`.
+
+### Changed
+- From 2026-11-28 an audit event's `ip` is the address the platform saw the request come from, not the first
+  `X-Forwarded-For` entry the caller wrote; earlier rows are unchanged.
+- From 2026-11-09 `filter={"created_by": "<person>"}` on `tm.tasks.list` also returns the tasks that person created
+  through an agent (API, SDK, MCP); `filter={"created_via": ...}` tells them apart. No SDK code changes for it.
+
 ## [3.0.0] - unreleased
 
 Release 11: the organization is the top level, and billing belongs to the person who pays for it. There is no account

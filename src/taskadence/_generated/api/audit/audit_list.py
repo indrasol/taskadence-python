@@ -20,12 +20,14 @@ import datetime
 def _get_kwargs(
     *,
     cursor: None | str | Unset = UNSET,
+    hide_routine: bool | Unset = False,
     org_id: str,
     resource_type: None | str | Unset = UNSET,
     resource_id: None | str | Unset = UNSET,
     project_id: None | str | Unset = UNSET,
     action: None | str | Unset = UNSET,
     actor: None | str | Unset = UNSET,
+    category: None | str | Unset = UNSET,
     from_: datetime.datetime | None | Unset = UNSET,
     to: datetime.datetime | None | Unset = UNSET,
     limit: int | Unset = 50,
@@ -43,6 +45,8 @@ def _get_kwargs(
     else:
         json_cursor = cursor
     params["cursor"] = json_cursor
+
+    params["hide_routine"] = hide_routine
 
     params["org_id"] = org_id
 
@@ -80,6 +84,13 @@ def _get_kwargs(
     else:
         json_actor = actor
     params["actor"] = json_actor
+
+    json_category: None | str | Unset
+    if isinstance(category, Unset):
+        json_category = UNSET
+    else:
+        json_category = category
+    params["category"] = json_category
 
     json_from_: None | str | Unset
     if isinstance(from_, Unset):
@@ -191,12 +202,14 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
     cursor: None | str | Unset = UNSET,
+    hide_routine: bool | Unset = False,
     org_id: str,
     resource_type: None | str | Unset = UNSET,
     resource_id: None | str | Unset = UNSET,
     project_id: None | str | Unset = UNSET,
     action: None | str | Unset = UNSET,
     actor: None | str | Unset = UNSET,
+    category: None | str | Unset = UNSET,
     from_: datetime.datetime | None | Unset = UNSET,
     to: datetime.datetime | None | Unset = UNSET,
     limit: int | Unset = 50,
@@ -210,6 +223,9 @@ def sync_detailed(
     Args:
         cursor (None | str | Unset): Opaque token from the previous page's `next_cursor`. Only
             ever echo it back.
+        hide_routine (bool | Unset): Leave out routine events (a connected app's hourly sign-in
+            renewal, `oauth_token.refreshed`); the web app's default view. Exports always carry them
+            Default: False.
         org_id (str): The organization whose log to read (owner / admin only)
         resource_type (None | str | Unset): billing | designation | goal | invite | mcp_tool |
             member | milestone | oauth_client | oauth_grant | organization | project | service_account
@@ -220,6 +236,8 @@ def sync_detailed(
         action (None | str | Unset): Prefix match: `project.` for the family,
             `member.role_changed` for one action
         actor (None | str | Unset): Username or user id
+        category (None | str | Unset): M5: a plain-word category, its exact actions: roles |
+            access | exports | security | tokens | removals | invoices
         from_ (datetime.datetime | None | Unset): ISO 8601; inclusive
         to (datetime.datetime | None | Unset): ISO 8601; inclusive
         limit (int | Unset):  Default: 50.
@@ -235,12 +253,14 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         cursor=cursor,
+        hide_routine=hide_routine,
         org_id=org_id,
         resource_type=resource_type,
         resource_id=resource_id,
         project_id=project_id,
         action=action,
         actor=actor,
+        category=category,
         from_=from_,
         to=to,
         limit=limit,
@@ -258,12 +278,14 @@ def sync(
     *,
     client: AuthenticatedClient,
     cursor: None | str | Unset = UNSET,
+    hide_routine: bool | Unset = False,
     org_id: str,
     resource_type: None | str | Unset = UNSET,
     resource_id: None | str | Unset = UNSET,
     project_id: None | str | Unset = UNSET,
     action: None | str | Unset = UNSET,
     actor: None | str | Unset = UNSET,
+    category: None | str | Unset = UNSET,
     from_: datetime.datetime | None | Unset = UNSET,
     to: datetime.datetime | None | Unset = UNSET,
     limit: int | Unset = 50,
@@ -277,6 +299,9 @@ def sync(
     Args:
         cursor (None | str | Unset): Opaque token from the previous page's `next_cursor`. Only
             ever echo it back.
+        hide_routine (bool | Unset): Leave out routine events (a connected app's hourly sign-in
+            renewal, `oauth_token.refreshed`); the web app's default view. Exports always carry them
+            Default: False.
         org_id (str): The organization whose log to read (owner / admin only)
         resource_type (None | str | Unset): billing | designation | goal | invite | mcp_tool |
             member | milestone | oauth_client | oauth_grant | organization | project | service_account
@@ -287,6 +312,8 @@ def sync(
         action (None | str | Unset): Prefix match: `project.` for the family,
             `member.role_changed` for one action
         actor (None | str | Unset): Username or user id
+        category (None | str | Unset): M5: a plain-word category, its exact actions: roles |
+            access | exports | security | tokens | removals | invoices
         from_ (datetime.datetime | None | Unset): ISO 8601; inclusive
         to (datetime.datetime | None | Unset): ISO 8601; inclusive
         limit (int | Unset):  Default: 50.
@@ -303,12 +330,14 @@ def sync(
     return sync_detailed(
         client=client,
         cursor=cursor,
+        hide_routine=hide_routine,
         org_id=org_id,
         resource_type=resource_type,
         resource_id=resource_id,
         project_id=project_id,
         action=action,
         actor=actor,
+        category=category,
         from_=from_,
         to=to,
         limit=limit,
@@ -320,12 +349,14 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
     cursor: None | str | Unset = UNSET,
+    hide_routine: bool | Unset = False,
     org_id: str,
     resource_type: None | str | Unset = UNSET,
     resource_id: None | str | Unset = UNSET,
     project_id: None | str | Unset = UNSET,
     action: None | str | Unset = UNSET,
     actor: None | str | Unset = UNSET,
+    category: None | str | Unset = UNSET,
     from_: datetime.datetime | None | Unset = UNSET,
     to: datetime.datetime | None | Unset = UNSET,
     limit: int | Unset = 50,
@@ -339,6 +370,9 @@ async def asyncio_detailed(
     Args:
         cursor (None | str | Unset): Opaque token from the previous page's `next_cursor`. Only
             ever echo it back.
+        hide_routine (bool | Unset): Leave out routine events (a connected app's hourly sign-in
+            renewal, `oauth_token.refreshed`); the web app's default view. Exports always carry them
+            Default: False.
         org_id (str): The organization whose log to read (owner / admin only)
         resource_type (None | str | Unset): billing | designation | goal | invite | mcp_tool |
             member | milestone | oauth_client | oauth_grant | organization | project | service_account
@@ -349,6 +383,8 @@ async def asyncio_detailed(
         action (None | str | Unset): Prefix match: `project.` for the family,
             `member.role_changed` for one action
         actor (None | str | Unset): Username or user id
+        category (None | str | Unset): M5: a plain-word category, its exact actions: roles |
+            access | exports | security | tokens | removals | invoices
         from_ (datetime.datetime | None | Unset): ISO 8601; inclusive
         to (datetime.datetime | None | Unset): ISO 8601; inclusive
         limit (int | Unset):  Default: 50.
@@ -364,12 +400,14 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         cursor=cursor,
+        hide_routine=hide_routine,
         org_id=org_id,
         resource_type=resource_type,
         resource_id=resource_id,
         project_id=project_id,
         action=action,
         actor=actor,
+        category=category,
         from_=from_,
         to=to,
         limit=limit,
@@ -385,12 +423,14 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
     cursor: None | str | Unset = UNSET,
+    hide_routine: bool | Unset = False,
     org_id: str,
     resource_type: None | str | Unset = UNSET,
     resource_id: None | str | Unset = UNSET,
     project_id: None | str | Unset = UNSET,
     action: None | str | Unset = UNSET,
     actor: None | str | Unset = UNSET,
+    category: None | str | Unset = UNSET,
     from_: datetime.datetime | None | Unset = UNSET,
     to: datetime.datetime | None | Unset = UNSET,
     limit: int | Unset = 50,
@@ -404,6 +444,9 @@ async def asyncio(
     Args:
         cursor (None | str | Unset): Opaque token from the previous page's `next_cursor`. Only
             ever echo it back.
+        hide_routine (bool | Unset): Leave out routine events (a connected app's hourly sign-in
+            renewal, `oauth_token.refreshed`); the web app's default view. Exports always carry them
+            Default: False.
         org_id (str): The organization whose log to read (owner / admin only)
         resource_type (None | str | Unset): billing | designation | goal | invite | mcp_tool |
             member | milestone | oauth_client | oauth_grant | organization | project | service_account
@@ -414,6 +457,8 @@ async def asyncio(
         action (None | str | Unset): Prefix match: `project.` for the family,
             `member.role_changed` for one action
         actor (None | str | Unset): Username or user id
+        category (None | str | Unset): M5: a plain-word category, its exact actions: roles |
+            access | exports | security | tokens | removals | invoices
         from_ (datetime.datetime | None | Unset): ISO 8601; inclusive
         to (datetime.datetime | None | Unset): ISO 8601; inclusive
         limit (int | Unset):  Default: 50.
@@ -431,12 +476,14 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             cursor=cursor,
+            hide_routine=hide_routine,
             org_id=org_id,
             resource_type=resource_type,
             resource_id=resource_id,
             project_id=project_id,
             action=action,
             actor=actor,
+            category=category,
             from_=from_,
             to=to,
             limit=limit,

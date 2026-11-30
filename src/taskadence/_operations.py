@@ -20,11 +20,14 @@ from ._generated.api.account import account_storage as _account_storage
 from ._generated.api.audit import audit_export as _audit_export
 from ._generated.api.audit import audit_export_json as _audit_export_json
 from ._generated.api.audit import audit_list as _audit_list
+from ._generated.api.audit import audit_search as _audit_search
 from ._generated.api.availability import availability_create as _availability_create
 from ._generated.api.availability import availability_delete as _availability_delete
 from ._generated.api.availability import availability_mark_mine as _availability_mark_mine
 from ._generated.api.availability import availability_range as _availability_range
 from ._generated.api.availability import availability_update as _availability_update
+from ._generated.api.changes import changes_export as _changes_export
+from ._generated.api.changes import changes_read as _changes_read
 from ._generated.api.connected_apps import connected_apps_delete as _connected_apps_delete
 from ._generated.api.connected_apps import connected_apps_list as _connected_apps_list
 from ._generated.api.designations import designations_create as _designations_create
@@ -99,16 +102,29 @@ from ._generated.api.project_resources import project_resources_upload as _proje
 from ._generated.api.project_stats import project_stats_read as _project_stats_read
 from ._generated.api.projects import projects_create as _projects_create
 from ._generated.api.projects import projects_delete as _projects_delete
+from ._generated.api.projects import projects_export_progress_groups as _projects_export_progress_groups
+from ._generated.api.projects import projects_export_progress_tasks as _projects_export_progress_tasks
+from ._generated.api.projects import projects_get_progress_settings as _projects_get_progress_settings
 from ._generated.api.projects import projects_list as _projects_list
+from ._generated.api.projects import projects_list_tags as _projects_list_tags
+from ._generated.api.projects import projects_progress_breakdown as _projects_progress_breakdown
 from ._generated.api.projects import projects_read as _projects_read
+from ._generated.api.projects import projects_record_progress_export as _projects_record_progress_export
 from ._generated.api.projects import projects_reorder as _projects_reorder
 from ._generated.api.projects import projects_replace as _projects_replace
+from ._generated.api.projects import projects_set_progress_settings as _projects_set_progress_settings
 from ._generated.api.projects import projects_update as _projects_update
+from ._generated.api.release_notes import release_notes_export as _release_notes_export
+from ._generated.api.release_notes import release_notes_read as _release_notes_read
 from ._generated.api.releases import releases_whats_new as _releases_whats_new
+from ._generated.api.risks import risks_export as _risks_export
+from ._generated.api.risks import risks_read as _risks_read
 from ._generated.api.service_accounts import service_accounts_create as _service_accounts_create
 from ._generated.api.service_accounts import service_accounts_delete as _service_accounts_delete
 from ._generated.api.service_accounts import service_accounts_list as _service_accounts_list
 from ._generated.api.service_accounts import service_accounts_update as _service_accounts_update
+from ._generated.api.sprint_plan import sprint_plan_export as _sprint_plan_export
+from ._generated.api.sprint_plan import sprint_plan_read as _sprint_plan_read
 from ._generated.api.sprints import sprints_create as _sprints_create
 from ._generated.api.sprints import sprints_delete as _sprints_delete
 from ._generated.api.sprints import sprints_list as _sprints_list
@@ -215,7 +231,7 @@ from ._generated.models import (
     WebhookOut,
 )
 
-API_VERSION = "2026-11-06"
+API_VERSION = "2026-11-29"
 """The API date of the spec this SDK was generated from (`info.version`)."""
 DEFAULT_BASE_URL = "https://api.taskadence.com"
 """The spec's first server — the base URL when neither `base_url=` nor TASKADENCE_API_URL is given."""
@@ -371,6 +387,7 @@ OPERATIONS: dict[str, Operation] = {
             "has_subtasks",
             "blocks",
             "created_by",
+            "progress",
         ),
         is_list=True,
         parse=_tasks_list._parse_response,
@@ -1705,6 +1722,118 @@ OPERATIONS: dict[str, Operation] = {
         scopes=("tasks:read",),
         summary="Open work per person (who is heavy, who has capacity)",
     ),
+    "changes.read": Operation(
+        op_id="changes.read",
+        method="GET",
+        path="/v1/organizations/{org_id}/changes",
+        path_params=("org_id",),
+        query=("project_id", "sprint_id", "milestone_id", "mine", "since", "until", "time_zone", "week_start", "kinds"),
+        if_none_match=True,
+        parse=_changes_read._parse_response,
+        scopes=("tasks:read",),
+        summary="What changed in a project, sprint, milestone or your work over a period",
+    ),
+    "changes.export": Operation(
+        op_id="changes.export",
+        method="GET",
+        path="/v1/organizations/{org_id}/changes.csv",
+        path_params=("org_id",),
+        query=("project_id", "sprint_id", "milestone_id", "mine", "since", "until", "time_zone", "week_start", "kinds"),
+        if_none_match=True,
+        returns="text",
+        parse=_changes_export._parse_response,
+        scopes=("tasks:read",),
+        summary="Export what changed over a period as CSV",
+    ),
+    "release-notes.read": Operation(
+        op_id="release-notes.read",
+        method="GET",
+        path="/v1/organizations/{org_id}/release-notes",
+        path_params=("org_id",),
+        query=(
+            "sprint_id",
+            "project_id",
+            "since",
+            "until",
+            "time_zone",
+            "week_start",
+            "tag",
+            "milestone_id",
+            "group_by",
+        ),
+        if_none_match=True,
+        parse=_release_notes_read._parse_response,
+        scopes=("tasks:read",),
+        summary="The facts release notes are written from (a sprint, or a project period)",
+    ),
+    "release-notes.export": Operation(
+        op_id="release-notes.export",
+        method="GET",
+        path="/v1/organizations/{org_id}/release-notes.csv",
+        path_params=("org_id",),
+        query=(
+            "sprint_id",
+            "project_id",
+            "since",
+            "until",
+            "time_zone",
+            "week_start",
+            "tag",
+            "milestone_id",
+            "group_by",
+        ),
+        if_none_match=True,
+        returns="text",
+        parse=_release_notes_export._parse_response,
+        scopes=("tasks:read",),
+        summary="Export the release notes facts as CSV",
+    ),
+    "sprint-plan.read": Operation(
+        op_id="sprint-plan.read",
+        method="GET",
+        path="/v1/organizations/{org_id}/sprint-plan",
+        path_params=("org_id",),
+        query=("project_id", "sprint_id", "start_date", "weeks"),
+        if_none_match=True,
+        parse=_sprint_plan_read._parse_response,
+        scopes=("tasks:read",),
+        summary="A proposal of what to put in a sprint (read-only)",
+    ),
+    "sprint-plan.export": Operation(
+        op_id="sprint-plan.export",
+        method="GET",
+        path="/v1/organizations/{org_id}/sprint-plan.csv",
+        path_params=("org_id",),
+        query=("project_id", "sprint_id", "start_date", "weeks"),
+        if_none_match=True,
+        returns="text",
+        parse=_sprint_plan_export._parse_response,
+        scopes=("tasks:read",),
+        summary="Export a sprint plan proposal as CSV",
+    ),
+    "risks.read": Operation(
+        op_id="risks.read",
+        method="GET",
+        path="/v1/organizations/{org_id}/risks",
+        path_params=("org_id",),
+        query=("project_id",),
+        if_none_match=True,
+        parse=_risks_read._parse_response,
+        scopes=("tasks:read",),
+        summary="The milestones, goals and sprints likely to slip, worst first",
+    ),
+    "risks.export": Operation(
+        op_id="risks.export",
+        method="GET",
+        path="/v1/organizations/{org_id}/risks.csv",
+        path_params=("org_id",),
+        query=("project_id",),
+        if_none_match=True,
+        returns="text",
+        parse=_risks_export._parse_response,
+        scopes=("tasks:read",),
+        summary="Export the risk radar as CSV",
+    ),
     "goals.org": Operation(
         op_id="goals.org",
         method="GET",
@@ -1815,6 +1944,81 @@ OPERATIONS: dict[str, Operation] = {
         parse=_goals_unfile_task._parse_response,
         scopes=("projects:write",),
         summary="Take a task out of a goal",
+    ),
+    "projects.progress_breakdown": Operation(
+        op_id="projects.progress_breakdown",
+        method="GET",
+        path="/v1/projects/{project_id}/progress-breakdown",
+        path_params=("project_id",),
+        query=("group_by", "scope_priority", "scope_tag", "left_out_status", "left_out_tag"),
+        if_none_match=True,
+        parse=_projects_progress_breakdown._parse_response,
+        scopes=("projects:read",),
+        summary="A project's progress, overall and per group (subtasks counted)",
+    ),
+    "projects.export_progress_groups": Operation(
+        op_id="projects.export_progress_groups",
+        method="GET",
+        path="/v1/projects/{project_id}/progress-breakdown/groups.csv",
+        path_params=("project_id",),
+        query=("group_by", "scope_priority", "scope_tag", "left_out_status", "left_out_tag"),
+        if_none_match=True,
+        returns="text",
+        parse=_projects_export_progress_groups._parse_response,
+        scopes=("projects:read",),
+        summary="A project's progress breakdown, its groups as CSV",
+    ),
+    "projects.export_progress_tasks": Operation(
+        op_id="projects.export_progress_tasks",
+        method="GET",
+        path="/v1/projects/{project_id}/progress-breakdown/tasks.csv",
+        path_params=("project_id",),
+        query=("group_by", "scope_priority", "scope_tag", "left_out_status", "left_out_tag"),
+        if_none_match=True,
+        returns="text",
+        parse=_projects_export_progress_tasks._parse_response,
+        scopes=("projects:read",),
+        summary="A project's progress breakdown, its tasks as CSV",
+    ),
+    "projects.record_progress_export": Operation(
+        op_id="projects.record_progress_export",
+        method="POST",
+        path="/v1/projects/{project_id}/progress-breakdown/exports",
+        path_params=("project_id",),
+        body="json",
+        parse=_projects_record_progress_export._parse_response,
+        scopes=("projects:read",),
+        summary="Record a PDF or PNG export of a project's progress breakdown",
+    ),
+    "projects.get_progress_settings": Operation(
+        op_id="projects.get_progress_settings",
+        method="GET",
+        path="/v1/projects/{project_id}/progress-breakdown/settings",
+        path_params=("project_id",),
+        if_none_match=True,
+        parse=_projects_get_progress_settings._parse_response,
+        scopes=("projects:read",),
+        summary="Read a project's progress breakdown settings",
+    ),
+    "projects.set_progress_settings": Operation(
+        op_id="projects.set_progress_settings",
+        method="PUT",
+        path="/v1/projects/{project_id}/progress-breakdown/settings",
+        path_params=("project_id",),
+        body="json",
+        parse=_projects_set_progress_settings._parse_response,
+        scopes=("projects:write",),
+        summary="Replace a project's progress breakdown settings",
+    ),
+    "projects.list_tags": Operation(
+        op_id="projects.list_tags",
+        method="GET",
+        path="/v1/projects/{project_id}/tags",
+        path_params=("project_id",),
+        if_none_match=True,
+        parse=_projects_list_tags._parse_response,
+        scopes=("projects:read",),
+        summary="The tags on a project's tasks, with how many carry each",
     ),
     "milestones.list_org": Operation(
         op_id="milestones.list_org",
@@ -1941,12 +2145,14 @@ OPERATIONS: dict[str, Operation] = {
         path="/v1/audit",
         query=(
             "cursor",
+            "hide_routine",
             "org_id",
             "resource_type",
             "resource_id",
             "project_id",
             "action",
             "actor",
+            "category",
             "from",
             "to",
             "limit",
@@ -1961,7 +2167,18 @@ OPERATIONS: dict[str, Operation] = {
         op_id="audit.export",
         method="GET",
         path="/v1/audit.csv",
-        query=("org_id", "resource_type", "resource_id", "project_id", "action", "actor", "from", "to", "limit"),
+        query=(
+            "org_id",
+            "resource_type",
+            "resource_id",
+            "project_id",
+            "action",
+            "actor",
+            "category",
+            "from",
+            "to",
+            "limit",
+        ),
         if_none_match=True,
         returns="text",
         parse=_audit_export._parse_response,
@@ -1972,11 +2189,45 @@ OPERATIONS: dict[str, Operation] = {
         op_id="audit.export_json",
         method="GET",
         path="/v1/audit.json",
-        query=("org_id", "resource_type", "resource_id", "project_id", "action", "actor", "from", "to", "limit"),
+        query=(
+            "org_id",
+            "resource_type",
+            "resource_id",
+            "project_id",
+            "action",
+            "actor",
+            "category",
+            "from",
+            "to",
+            "limit",
+        ),
         if_none_match=True,
         parse=_audit_export_json._parse_response,
         scopes=("admin",),
         summary="Export the audit log as a JSON array (owner / admin; S.8)",
+    ),
+    "audit.search": Operation(
+        op_id="audit.search",
+        method="GET",
+        path="/v1/audit/search",
+        query=(
+            "org_id",
+            "since",
+            "until",
+            "time_zone",
+            "week_start",
+            "category",
+            "action",
+            "actor",
+            "resource_type",
+            "resource_id",
+            "project_id",
+            "limit",
+        ),
+        if_none_match=True,
+        parse=_audit_search._parse_response,
+        scopes=("admin",),
+        summary="Search the audit log for evidence: counts, then readable events (owner / admin; M5)",
     ),
     "views.list": Operation(
         op_id="views.list",

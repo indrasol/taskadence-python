@@ -23,7 +23,7 @@ List / search tasks (the filter grammar; `filter[search]` is search).
 - **Token scope:** `tasks:read`
 - **Returns:** `Page[TaskCardView]`
 - **List:** returns a `Page`; iterating it follows `next_cursor` through every page.
-- **`filter=` keys:** `status`, `priority`, `assignee`, `project`, `tags`, `due_after`, `due_before`, `created_after`, `created_before`, `overdue`, `search`, `search_fields`, `task_type`, `created_via`, `review`, `parent`, `blocked`, `has_subtasks`, `blocks`, `created_by`
+- **`filter=` keys:** `status`, `priority`, `assignee`, `project`, `tags`, `due_after`, `due_before`, `created_after`, `created_before`, `overdue`, `search`, `search_fields`, `task_type`, `created_via`, `review`, `parent`, `blocked`, `has_subtasks`, `blocks`, `created_by`, `progress`
 
 ## `tm.tasks.create_batch(body: TaskBatchCreate | Mapping[str, Any], idempotency_key: str | None = AUTO)`
 
